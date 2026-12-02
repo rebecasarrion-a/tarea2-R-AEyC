@@ -1,9 +1,33 @@
 ---
+<<<<<<< HEAD:Pregunta_de_investigacion_3.Rmd
 title: "Pregunta_de_investigacion_3"
 
+=======
+title: "Pregunta_de_negocio_4"
+>>>>>>> 1d3bb3b5f8fc975633cad92b0336b8323e195e53:Pregunta_de_negocio_4.Rmd
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+#PREGUNTAS
+
+-Pregunta de investigación 4: ¿Cómo se relacionan las características y preferencias musicales del alumnado con el gasto destinado al consumo musical y la satisfacción asociada a la asistencia a eventos musicales?
+
+  -Preguntas analíticas:
+  
+  4.1: ¿Existe relación entre la edad del estudiante y su nivel de gasto anual destinado al consumo musical?
+  
+  4.2: ¿Existen diferencias en el nivel y la distribución del gasto musical según el género del alumnado?
+  
+  4.3: ¿Influye el género musical principal del encuestado en el nivel de satisfacción al asistir a conciertos?
+
+#PREGUNTA ANALÍTICA 4.1
+¿Existe relación entre la edad del estudiante y su nivel de gasto anual destinado al consumo musical?
+
+#Variables necesitadas
+-EDAD
+-GASTO ANUAL EN CONSUMO MUSICAL (productos, plataformas de pago, etc.)
+
+#Tabla de las variables
