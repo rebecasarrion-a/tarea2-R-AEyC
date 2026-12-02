@@ -1,5 +1,5 @@
 ---
-title: "Pregunta_de_negocio_3"
+title: "Pregunta_de_investigacion_3"
 
 ---
 

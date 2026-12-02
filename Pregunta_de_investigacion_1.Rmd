@@ -1,5 +1,5 @@
 ---
-title: "Pregunta_de_negocio_1"
+title: "Pregunta_de_investigacion_1"
 ---
 
 ```{r setup, include=FALSE}
@@ -35,7 +35,7 @@ knitr::kable(tabla_1_1, digits = 2, alighn = c("l", "r"))
  
 ```
 
-#EVOLUCIÓN DE POR AÑOS
+#EVOLUCIÓN POR AÑOS
 ```{r}
 
 ```
