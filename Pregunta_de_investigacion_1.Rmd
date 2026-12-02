@@ -8,7 +8,7 @@ knitr::opts_chunk$set(echo = TRUE)
 
 #PREGUNTAS
 
--Pregunta de negocio 1:¿Cómo varían los hábitos de escucha musical del alumnado a lo largo de la etapa universitaria (edad y curso), y en qué medida se ajustan a las tendencias de consumo musical identificadas en España?
+-Pregunta de investigacion 1:¿Cómo varían los hábitos de escucha musical del alumnado a lo largo de la etapa universitaria (edad y curso), y en qué medida se ajustan a las tendencias de consumo musical identificadas en España?
 
 -Preguntas analíticas: 1.1 : ¿Varían las horas diarias y los días semanales de escucha según el año universitario del estudiante?
                        1.2 : ¿Existe una relación entre edad y tiempo dedicado a escuchar música del estudiante? ¿Coincide el tiempo medio de escucha semanal de la muestra con el de estudios previos?

@@ -1,5 +1,5 @@
 ---
-<<<<<<< HEAD:Pregunta_de_investigacion_3.Rmd
+<<<<<<<
 title: "Pregunta_de_investigacion_3"
 
 =======

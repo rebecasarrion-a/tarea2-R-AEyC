@@ -19,19 +19,19 @@ output: html_document
 
 You can also embed plots, for example:
 
-```{r child='Pregunta_de_negocio_1.Rmd'}
+```{r child='Pregunta_de_investigacion_1.Rmd'}
 
 ```
 
-```{r child='Pregunta_de_negocio_2.Rmd'}
+```{r child='Pregunta_de_investigacion_2.Rmd'}
 
 ```
 
-```{r child='Pregunta_de_negocio_3.Rmd'}
+```{r child='Pregunta_de_investigacion_3.Rmd'}
 
 ```
 
-```{r child='Pregunta_de_negocio_4.Rmd'}
+```{r child='Pregunta_de_investigacion_4.Rmd'}
 
 ```
 
