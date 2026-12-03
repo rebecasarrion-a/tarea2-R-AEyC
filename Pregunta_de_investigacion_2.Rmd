@@ -1,7 +1,51 @@
 ---
 title: "Pregunta_de_investigacion_2"
+---
 
-```{r setup, include=FALSE}
+```{r setup-2, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+# PREGUNTAS
+
+**Pregunta de investigación 2:**
+
+¿Qué relación existe entre la titulación y la nacionalidad del encuestado y sus preferencias musicales y en qué medida estas coinciden con las tendencias de los jóvenes en España?
+
+**Preguntas analíticas:**
+
+- 2.1. ¿Existen diferencias en el género musical más escuchado entre el alumnado de ambos grados? ¿Coinciden los géneros predominantes con los señalados en los estudios?
+
+- 2.2. ¿Existe relación entre la nacionalidad y el idioma de la música que escucha el encuestado?
+
+## PREGUNTA ANALÍTICA 2.1
+
+¿Existen diferencias en el género musical más escuchado entre el alumnado de ambos grados? ¿Coinciden los géneros predominantes con los señalados en los estudios?
+
+### Variables necesarias
+
+- Grado universitario.
+- Género musical más escuchado.
+- Datos de tendencias musicales recogidos en estudios previos.
+
+### Tabla de las variables
+
+```{r tabla-2-1}
+
+```
+
+
+## PREGUNTA ANALÍTICA 2.2
+
+¿Existe relación entre la nacionalidad y el idioma de la música que escucha el encuestado?
+
+### Variables necesarias
+
+- Nacionalidad.
+- Idioma principal de escucha musical.
+
+### Tabla de las variables
+
+```{r tabla-2-2}
+
+```

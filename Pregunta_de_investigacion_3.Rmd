@@ -1,33 +1,52 @@
 ---
-<<<<<<<
 title: "Pregunta_de_investigacion_3"
-
-=======
-title: "Pregunta_de_negocio_4"
->>>>>>> 1d3bb3b5f8fc975633cad92b0336b8323e195e53:Pregunta_de_negocio_4.Rmd
 ---
 
-```{r setup, include=FALSE}
+```{r setup-3, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-#PREGUNTAS
+# PREGUNTAS
 
--Pregunta de investigación 4: ¿Cómo se relacionan las características y preferencias musicales del alumnado con el gasto destinado al consumo musical y la satisfacción asociada a la asistencia a eventos musicales?
+**Pregunta de investigación 3:**
 
-  -Preguntas analíticas:
-  
-  4.1: ¿Existe relación entre la edad del estudiante y su nivel de gasto anual destinado al consumo musical?
-  
-  4.2: ¿Existen diferencias en el nivel y la distribución del gasto musical según el género del alumnado?
-  
-  4.3: ¿Influye el género musical principal del encuestado en el nivel de satisfacción al asistir a conciertos?
+¿Qué factores se relacionan con la exploración de estilos musicales y el uso de plataformas digitales de reproducción musical entre los universitarios?
 
-#PREGUNTA ANALÍTICA 4.1
-¿Existe relación entre la edad del estudiante y su nivel de gasto anual destinado al consumo musical?
+**Preguntas analíticas:**
 
-#Variables necesitadas
--EDAD
--GASTO ANUAL EN CONSUMO MUSICAL (productos, plataformas de pago, etc.)
+- 3.1. ¿Existe relación entre la popularidad percibida del género musical principal y la predisposición a explorar estilos?
 
-#Tabla de las variables
+- 3.2. ¿Existe relación entre los artistas seguidos activamente y las aplicaciones musicales utilizadas? ¿La plataforma musical preferida coincide con las tendencias de uso en España?
+
+## PREGUNTA ANALÍTICA 3.1
+
+¿Existe relación entre la popularidad percibida del género musical principal y la predisposición a explorar estilos?
+
+### Variables necesarias
+
+- Popularidad percibida del género musical principal.
+- Predisposición a escuchar nuevos estilos musicales.
+
+### Tabla de las variables
+
+```{r tabla-3-1}
+
+```
+
+
+## PREGUNTA ANALÍTICA 3.2
+
+¿Existe relación entre los artistas seguidos activamente y las aplicaciones musicales utilizadas? ¿La plataforma musical preferida coincide con las tendencias de uso en España?
+
+### Variables necesarias
+
+- Cantidad de artistas seguidos activamente.
+- Aplicaciones musicales utilizadas.
+- Plataforma preferente de reproducción musical.
+- Datos nacionales de uso de plataformas.
+
+### Tabla de las variables
+
+```{r tabla-3-2}
+
+```
