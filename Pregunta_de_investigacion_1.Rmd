@@ -2,64 +2,51 @@
 title: "Pregunta_de_investigacion_1"
 ---
 
-```{r setup-1, include=FALSE}
+```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-**Pregunta de investigación 1:**
+#PREGUNTAS
 
-¿Cómo varían los hábitos de escucha musical del alumnado a lo largo de la etapa universitaria (edad y curso), y en qué medida se ajustan a las tendencias de consumo musical identificadas en España?
+-Pregunta de investigacion 1:¿Cómo varían los hábitos de escucha musical del alumnado a lo largo de la etapa universitaria (edad y curso), y en qué medida se ajustan a las tendencias de consumo musical identificadas en España?
 
-**Preguntas analíticas:**
+  -Preguntas analíticas:
+  
+   1.1 : ¿Varían las horas diarias y los días semanales de escucha según el año universitario del estudiante?
+   
+   1.2 : ¿Existe una relación entre edad y tiempo dedicado a escuchar música del estudiante? ¿Coincide el tiempo medio de escucha semanal de la muestra con el de estudios previos?
 
-- 1.1. ¿Varían las horas diarias y los días semanales de escucha según el año universitario del estudiante?
-
-- 1.2. ¿Existe una relación entre edad y tiempo dedicado a escuchar música del estudiante? ¿Coincide el tiempo medio de escucha semanal de la muestra con el de estudios previos?
 
 
-## PREGUNTA ANALÍTICA 1.1
-
+#PREGUNTA ANALÍTICA 1.1
 ¿Varían las horas diarias y los días semanales de escucha según el año universitario del estudiante?
 
-### Variables necesarias
+#Variables necesitadas
+-AÑOS EN LA UNIVERSIDAD
+-HORAS DIARIAS DE ESCUCHA
+-DÍAS A LA SEMANA DE ESCUCHA 
 
-- Curso académico.
-- Horas diarias de escucha.
-- Días a la semana de escucha.
-
-### Tabla de las variables
+#Tabla de las variables
+La tabla de variables que recoge las tres variables
 
 ```{r tabla-1-1}
 tabla_1_1 <- data.frame(
-  anios_universidad = c(),
-  horas_diarias = c(),
-  dias_semanales = c()
+  anios_universidad = c(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 5, 5, 8),
+  horas_diarias = c(5, 2.5, 1.5, 1, 3, 3, 3, 4, 3, 4, 3, 3, 4, 4, 3, 3, 4, 2, 5, 3, 1, 8, 3.5, 3, 1, 1, 3, 2, 2, 2, 3, 3, 4, 7, 5, 2, 2, 4, 4, 4.5, 2, 5, 4, 2, 3, 4.5, ),
+  dias_semanales = c(),
 )
 
-knitr::kable(tabla_1_1, digits = 2, align = c("l", "r", "r"))
+knitr::kable(tabla_1_1, digits = 2, alighn = c("l", "r"))
  
 ```
 
-### Evolución por años
+#EVOLUCIÓN POR AÑOS
+El cálculo por cada año (1,2,3,4, más de 4)
+Para poder responder a la pregunta analítica, se calcula la media de cada año
+
 ```{r}
 
 ```
 
 
-## PREGUNTA ANALÍTICA 1.2
 
-¿Existe una relación entre edad y tiempo dedicado a escuchar música del estudiante? ¿Coincide el tiempo medio de escucha semanal de la muestra con el de estudios previos?
-
-### Variables necesarias
-
-- Edad del estudiante.
-- Horas diarias de escucha.
-- Días semanales de escucha.
-- Tiempo de escucha semanal.
-- Datos de estudios previos sobre consumo musical.
-
-### Tabla de las variables
-
-```{r tabla-1-2}
-
-```
