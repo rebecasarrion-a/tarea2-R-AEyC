@@ -1,12 +1,12 @@
 ---
 title: "Pregunta_de_investigacion_4"
-
 ---
 
-```{r setup, include=FALSE}
+```{r setup-4, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+<<<<<<< HEAD
 =======
 title: "Pregunta_de_negocio_4"
 >>>>>>> 1d3bb3b5f8fc975633cad92b0336b8323e195e53:Pregunta_de_negocio_4.Rmd
@@ -41,3 +41,110 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ```
 
+=======
+# PREGUNTAS
+
+**Pregunta de investigación 4:**
+
+¿Cómo se relacionan las características y preferencias musicales del alumnado con el gasto destinado al consumo musical y la satisfacción asociada a la asistencia a eventos musicales?
+
+**Preguntas analíticas:**
+
+- 4.1. ¿Existe relación entre la edad del estudiante y su nivel de gasto anual destinado al consumo musical?
+
+- 4.2. ¿Existen diferencias en el nivel y la distribución del gasto musical según el género del alumnado?
+
+- 4.3. ¿Influye el género musical principal del encuestado en el nivel de satisfacción al asistir a conciertos?
+
+## PREGUNTA ANALÍTICA 4.1
+
+¿Existe relación entre la edad del estudiante y su nivel de gasto anual destinado al consumo musical?
+
+### Variables necesarias
+
+- Edad.
+- Gasto anual destinado al consumo musical.
+- Suscripción a plataformas de pago.
+
+### Tabla de las variables
+
+```{r tabla-4-1}
+
+```
+
+### Análisis estadístico univariante
+
+```{r univariante-4-1}
+
+```
+
+### Análisis estadístico bivariante
+
+```{r bivariante-4-1}
+
+```
+
+### Interpretación de los resultados
+
+
+## PREGUNTA ANALÍTICA 4.2
+
+¿Existen diferencias en el nivel y la distribución del gasto musical según el género del alumnado?
+
+### Variables necesarias
+
+- Género del encuestado.
+- Gasto anual destinado al consumo musical.
+
+### Tabla de las variables
+
+```{r tabla-4-2}
+
+```
+
+### Análisis estadístico univariante
+
+```{r univariante-4-2}
+
+```
+
+### Análisis estadístico bivariante
+
+```{r bivariante-4-2}
+
+```
+
+### Interpretación de los resultados
+
+
+## PREGUNTA ANALÍTICA 4.3
+
+¿Influye el género musical principal del encuestado en el nivel de satisfacción al asistir a conciertos?
+
+### Variables necesarias
+
+- Género musical más escuchado.
+- Asistencia a eventos musicales.
+- Nivel de satisfacción con los conciertos.
+
+### Tabla de las variables
+
+```{r tabla-4-3}
+
+```
+
+### Análisis estadístico univariante
+
+```{r univariante-4-3}
+
+```
+
+### Análisis estadístico bivariante
+
+```{r bivariante-4-3}
+
+```
+
+### Interpretación de los resultados
+
+>>>>>>> 57e1e3a2ad9c80a9722b193e9f50597260256183

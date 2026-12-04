@@ -1,0 +1,54 @@
+---
+title: "Informe definitivo"
+author: "Grupo de investigación"
+date: "2026-12-01"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r cargar-datos, include=FALSE}
+#Cargamos las librerías comunes
+
+#Importamos la base de datos
+
+```
+
+
+# LIMPIEZA DE LA BASE DE DATOS
+
+```{r limpieza-datos}
+# Pendiente de realizar
+
+```
+
+
+# PREGUNTA DE INVESTIGACIÓN 1
+
+```{r child='Pregunta_de_investigacion_1.Rmd'}
+
+```
+
+
+# PREGUNTA DE INVESTIGACIÓN 2
+
+```{r child='Pregunta_de_investigacion_2.Rmd'}
+
+```
+
+
+# PREGUNTA DE INVESTIGACIÓN 3
+
+```{r child='Pregunta_de_investigacion_3.Rmd'}
+
+```
+
+
+# PREGUNTA DE INVESTIGACIÓN 4
+
+```{r child='Pregunta_de_investigacion_4.Rmd'}
+
+```
