@@ -36,7 +36,7 @@ dim(musica)
 musica <- musica %>% rename(
   marca_temporal = Marca.temporal,
   edad = X1...Cuál.es.tu.edad.,
-  curso = X2...Cuántos.años.llevas.en.la.universidad..incluyendo.el.actual..,
+  anios_universidad = X2...Cuántos.años.llevas.en.la.universidad..incluyendo.el.actual..,
   grado = X3...Qué.grado.universitario.estás.estudiando.,
   genero = X4..Género.con.el.que.te.identificas.,
   nacionalidad = X5...Cuál.es.tu.nacionalidad.,
@@ -66,7 +66,7 @@ glimpse(musica)
 # Observamos los distintos valores de las variables y contamos cuántas veces aparece cada respuesta.
 
 musica %>% count(edad)
-musica %>% count(curso)
+musica %>% count(anios_universidad)
 musica %>% count(grado)
 musica %>% count(genero)
 musica %>% count(nacionalidad)
@@ -99,10 +99,32 @@ nrow(musica[duplicated(musica[, -1]),])
 # No se han detectado encuestas duplicadas, ni considerando ni excluyendo la marca temporal.
 # Por tanto, no eliminamos ninguna encuesta por duplicidad.
 
+#_________________
+
+# *TRANSFORMACIÓN PREVIA DE LA VARIABLE EDAD*
+
+# Transformamos la edad en una variable numérica para poder operar con ella.
+
+musica <- musica %>%
+  mutate(edad = recode(edad,
+                       "17 años" = 17,
+                       "18 años" = 18,
+                       "19 años" = 19,
+                       "20 años" = 20,
+                       "21 años" = 21,
+                       "22 años" = 22,
+                       "23 años" = 23))
+
+# Comprobamos la modificación.
+musica %>% count(edad)
+
+#_________________
+
 
 # DETECCIÓN DE RESPUESTAS INCOHERENTES
 
-# Comprobamos la relación entre asistencia a conciertos y nivel de satisfacción.
+# 1. Comprobamos la relación entre la asistencia a conciertos con el nivel de satisfacción.
+# La satisfacción era una pregunta condicionada a quiénes asistieron a conciertos.
 
 musica %>% count(asistencia, satisfaccion)
 
@@ -112,7 +134,8 @@ musica %>%
   filter(asistencia == "No") %>%
   select(asistencia, satisfaccion)
 
-# Comprobamos la relación entre la suscripción de pago y la plataforma musical principal.
+# 2. Comprobamos la relación entre la suscripción de pago y la plataforma musical principal.
+# La plataforma musical principal era una pregunta condicionada a quiénes pagan una suscripción a ella.
 
 musica %>% count(suscripcion, plataforma)
 
@@ -121,6 +144,26 @@ musica %>% count(suscripcion, plataforma)
 musica %>%
   filter(suscripcion == "No") %>%
   select(suscripcion, plataforma)
+
+# 3. Comprobamos la relación entre el grado universitario y los años que lleva el estudiante en la universidad.
+# En el grado de Ciencia de Datos e Inteligencia Artificial sus estudiantes pueden llevar un máximo de 3 años estudiando.
+
+musica %>% count(grado, anios_universidad)
+
+# Revisamos las respuestas que superan los 3 años para comprobar a qué grado pertenecen.
+
+musica %>%
+  filter(anios_universidad > 3) %>%
+  select(grado, edad, anios_universidad)
+
+# 4. Comprobamos la coherencia entre la edad del estudiante y los años que lleva en la universidad.
+# Calculamos la edad aproximada de inicio y establecemos los 17 años como edad mínima razonable de referencia
+# para detectar posibles respuestas incoherentes.
+
+musica %>%
+  mutate(edad_inicio = edad - anios_universidad + 1) %>%
+  select(grado, edad, anios_universidad, edad_inicio) %>%
+  filter(edad_inicio < 17)
 
   # LIMPIEZA Y RECODIFICACIÓN DE LAS VARIABLES
 
@@ -164,30 +207,17 @@ musica %>% count(nacionalidad)
 
 musica <- musica %>%
   mutate(nacionalidad = ifelse(nacionalidad %in%
-                                 c("Muhsin ", "Piti", 
-                                   "Valenciana", "Xavi Segui "),
-                               NA, nacionalidad))
+                                 c("Española", "China",
+                                   "Colombiana", "Marroquí",
+                                   "Argentina"),
+                               nacionalidad, NA))
 
 # Comprobamos la modificación.
 musica %>% count(nacionalidad)
 
-    # ___ Variables: edad y gastos anuales ___
+    # ___ Variables: gastos anuales ___
 
 # Transformamos las respuestas de texto en valores numéricos para realizar el análisis cuantitativo.
-
-musica <- musica %>%
-  mutate(edad = recode(edad,
-                       "17 años" = 17,
-                       "18 años" = 18,
-                       "19 años" = 19,
-                       "20 años" = 20,
-                       "21 años" = 21,
-                       "22 años" = 22,
-                       "23 años" = 23))
-
-# Comprobamos la modificación.
-musica %>% count(edad)
-
 
 musica <- musica %>%
   mutate(gasto_anual = recode(gasto_anual,
@@ -272,16 +302,13 @@ musica <- musica %>%
                                 "3, 4, 5" = 4,
                                 "4, 5" = 4.5,
                                 "4, 5, 6" = 5,
-                                ", 4" = 4))
+                                ", 4" = 4,
+                                " " = 4))
 
-# Detectamos un dato faltante tras la recodificación.
-# Consultamos el formulario original y comprobamos que la respuesta del encuestado era de 4 horas diarias.
-# Recuperamos el valor original mediante su marca temporal.
-
-musica <- musica %>%
-  mutate(horas_diarias = ifelse(
-    marca_temporal == "10/26/2026 20:44:13",
-    4, horas_diarias))
+# Explicación " " = 4 :
+# Detectamos una respuesta que contiene únicamente un espacio en blanco en el CSV.
+# Consultamos el formulario original y comprobamos que su valor era de 4 horas diarias.
+# Recuperamos dicho valor durante la recodificación.
 
 # Comprobamos la modificación.
 musica %>% count(horas_diarias)
@@ -312,6 +339,32 @@ musica <- musica %>%
 # Comprobamos la modificación.
 musica %>% count(dias_semanales)
 
+  # ____ Variable: anios_universidad ___
+
+# El grado de Ciencia de Datos e IA comenzó en el curso 2024-2025, por lo que,
+# actualmente los estudiantes pueden llevar un máximo de 3 años en el grado.
+# Sustituimos por NA las respuestas que superan este límite.
+
+musica <- musica %>%
+  mutate(anios_universidad = ifelse(
+    grado == "Ciencia de Datos e Inteligencia Artificial" &
+      anios_universidad > 3,
+    NA, anios_universidad))
+
+# Establecemos como criterio de depuración una edad aproximada de inicio en la universidad de al menos 17 años.
+# Sustituimos por NA las respuestas que incumplen este criterio.
+
+musica <- musica %>%
+  mutate(anios_universidad = ifelse(
+    edad - anios_universidad + 1 < 17,
+    NA, anios_universidad))
+
+# Comprobamos la modificación.
+musica %>% count(anios_universidad)
+
+# Comprobamos el número de datos faltantes.
+n_miss(musica$anios_universidad)
+
   # ___ VARIABLES CUALITATIVAS ORDINALES ___
   # popularidad, satisfaccion, predisposicion
 
@@ -338,3 +391,44 @@ musica$predisposicion <- factor(musica$predisposicion,
 musica %>% count(popularidad)
 musica %>% count(satisfaccion)
 musica %>% count(predisposicion)
+
+
+# COMPROBACIÓN DE LA ESTRUCTURA FINAL
+
+# Comprobamos los tipos de datos de las variables.
+str(musica)
+
+# Comprobamos las dimensiones de la base de datos.
+dim(musica)
+
+
+# ESTUDIO DE DATOS FALTANTES
+
+# Número total de datos faltantes.
+n_miss(musica)
+
+# Número de datos faltantes en cada encuesta.
+n_miss_row(musica)
+
+# Número de datos no faltantes en cada encuesta.
+n_complete_row(musica)
+
+# Proporción de datos faltantes.
+prop_miss(musica)
+
+# Número y porcentaje de datos faltantes por variable.
+miss_var_summary(musica)
+
+# Representación gráfica de los datos faltantes por variable.
+gg_miss_var(musica)
+
+# CONCLUSIÓN:
+# Se han detectado 68 datos faltantes, que representan aproximadamente el 4,50 % del total de datos.
+# De las 72 encuestas, 48 contienen algún dato faltante y 24 no contienen ninguno.
+
+# De los 68 datos faltantes,
+# 58 corresponden a preguntas condicionadas (plataforma y satisfaccion)
+# y 10 a respuestas invalidadas durante la limpieza.
+
+# Decidimos conservar los NA sin realizar una imputación de valores ni eliminar encuestas completas.
+# En cada análisis estadístico utilizaremos las observaciones válidas de las variables estudiadas.
