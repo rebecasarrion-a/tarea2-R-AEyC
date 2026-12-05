@@ -1,11 +1,11 @@
 # TAREA 2
 # Proyecto de AEyC
-# Perfil musical universitario de los grados de Ciencia de datos e inteligencia artifical y Biotecnología
+# Perfil musical universitario de los grados de Ciencia de datos e inteligencia artificial y Biotecnología
 
 
 # LIMPIEZA DE LA BASE DE DATOS
 
-# Cargamos las librerías
+# Cargamos las librerías.
 library(dplyr)
 library(naniar)
 library(ggplot2)
@@ -19,15 +19,13 @@ musica <- read.table(
   sep = ";"
 )
 
-  #Especificamos la codificación UTF-8 para conservar las tildes, las eñes y los símbolos de la encuesta.
-
-# Visualizamos la estructura de la base de datos
+# Visualizamos la estructura de la base de datos.
 str(musica)
 
-# Visualizamos las variables
+# Visualizamos las variables.
 glimpse(musica)
 
-# Número de filas y columnas
+# Número de filas y columnas.
 dim(musica)
 
 
@@ -59,7 +57,7 @@ musica <- musica %>% rename(
   num_artistas = X20...A.cuántos.artistas.o.grupos.musicales.dirías.que.sigues.activamente.
 )
 
-# Comprobamos los nuevos nombres de las variables
+# Comprobamos los nuevos nombres de las variables.
 glimpse(musica)
 
 
@@ -91,13 +89,252 @@ musica %>% count(num_artistas)
 
 # DETECCIÓN DE ENCUESTAS DUPLICADAS
 
-# Contamos las encuestas completamente duplicadas
+# Contamos las encuestas completamente duplicadas.
 nrow(musica[duplicated(musica),])
 
-# Visualizamos las encuestas posiblemente duplicadas
+# Contamos las encuestas duplicadas sin considerar la marca temporal.
 nrow(musica[duplicated(musica[, -1]),])
 
 # CONCLUSIÓN:
-# No se han detectado encuestas duplicadas,
-# ni considerando ni excluyendo la marca temporal.
+# No se han detectado encuestas duplicadas, ni considerando ni excluyendo la marca temporal.
 # Por tanto, no eliminamos ninguna encuesta por duplicidad.
+
+
+# DETECCIÓN DE RESPUESTAS INCOHERENTES
+
+# Comprobamos la relación entre asistencia a conciertos y nivel de satisfacción.
+
+musica %>% count(asistencia, satisfaccion)
+
+# Revisamos las respuestas de quienes no han asistido a conciertos durante el último año.
+
+musica %>%
+  filter(asistencia == "No") %>%
+  select(asistencia, satisfaccion)
+
+# Comprobamos la relación entre la suscripción de pago y la plataforma musical principal.
+
+musica %>% count(suscripcion, plataforma)
+
+# Revisamos las respuestas de quienes no tienen una suscripción de pago.
+
+musica %>%
+  filter(suscripcion == "No") %>%
+  select(suscripcion, plataforma)
+
+  # LIMPIEZA Y RECODIFICACIÓN DE LAS VARIABLES
+
+    # ___ Variable: satisfaccion ___
+
+# Debido a la configuración inicial del formulario, todas las preguntas eran obligatorias, incluso las condicionadas.
+# Por ello, 12 personas que no asistieron a conciertos respondieron a la pregunta de satisfacción.
+# Sustituimos estas valoraciones por NA, conservando el resto de las respuestas de cada encuestado.
+
+musica <- musica %>%
+  mutate(satisfaccion = ifelse(asistencia == "No",
+                               NA, satisfaccion))
+
+# Comprobamos la modificación.
+musica %>% count(asistencia, satisfaccion)
+
+    # ___ Variable: nacionalidad ___
+
+# Unificamos las distintas formas de expresar una misma nacionalidad y corregimos los espacios.
+
+musica <- musica %>%
+  mutate(nacionalidad = recode(nacionalidad,
+                               "Espanyola" = "Española",
+                               "España" = "Española",
+                               "Español" = "Española",
+                               "Española " = "Española",
+                               "españa" = "Española",
+                               "española" = "Española",
+                               "Español " = "Española",
+                               "españa " = "Española",
+                               "Colombia" = "Colombiana",
+                               "colombiana" = "Colombiana",
+                               "Marroquí " = "Marroquí"))
+
+# Comprobamos la modificación.
+musica %>% count(nacionalidad)
+
+# Para las respuestas no válidas de nacionalidad,
+# sustituimos por NA aquellas respuestas que no permiten
+# identificar la nacionalidad del encuestado.
+
+musica <- musica %>%
+  mutate(nacionalidad = ifelse(nacionalidad %in%
+                                 c("Muhsin ", "Piti", 
+                                   "Valenciana", "Xavi Segui "),
+                               NA, nacionalidad))
+
+# Comprobamos la modificación.
+musica %>% count(nacionalidad)
+
+    # ___ Variables: edad y gastos anuales ___
+
+# Transformamos las respuestas de texto en valores numéricos para realizar el análisis cuantitativo.
+
+musica <- musica %>%
+  mutate(edad = recode(edad,
+                       "17 años" = 17,
+                       "18 años" = 18,
+                       "19 años" = 19,
+                       "20 años" = 20,
+                       "21 años" = 21,
+                       "22 años" = 22,
+                       "23 años" = 23))
+
+# Comprobamos la modificación.
+musica %>% count(edad)
+
+
+musica <- musica %>%
+  mutate(gasto_anual = recode(gasto_anual,
+                              "0€" = 0,
+                              "50€" = 50,
+                              "100€" = 100,
+                              "200€" = 200,
+                              "300€" = 300,
+                              "500€" = 500))
+
+# Comprobamos la modificación.
+musica %>% count(gasto_anual)
+
+    # ___ Variable: genero musical ___
+
+# Unificamos las respuestas de Rap que presentan diferencias en los espacios.
+
+musica <- musica %>%
+  mutate(genero_musical = recode(genero_musical,
+                                 "Rap " = "Rap"))
+
+# Comprobamos la modificación.
+musica %>% count(genero_musical)
+
+    # ___ Variable: idioma ___
+
+# Unificamos el formato de escritura de los idiomas.
+
+musica <- musica %>%
+  mutate(idioma = recode(idioma,
+                         "italiano" = "Italiano",
+                         "valenciano" = "Valenciano"))
+
+# Comprobamos la modificación.
+musica %>% count(idioma)
+
+    # ___ Variable: genero ___
+
+# La respuesta "Asexual" hace referencia a la orientación sexual y no permite identificar el género del encuestado.
+# Sustituimos esta respuesta por NA.
+
+musica <- musica %>%
+  mutate(genero = ifelse(genero == "Asexual",
+                         NA, genero))
+
+# Comprobamos la modificación.
+musica %>% count(genero)
+
+    # ___ Variable: plataforma ___
+
+# Debido a la configuración inicial del formulario, todas las preguntas eran obligatorias, incluso las condicionadas.
+# La pregunta sobre la plataforma principal estaba dirigida únicamente a los encuestados con una suscripción de pago.
+# Sustituimos por NA las respuestas de quienes no tienen una suscripción, conservando el resto de la encuesta.
+
+musica <- musica %>%
+  mutate(plataforma = ifelse(suscripcion == "No",
+                             NA, plataforma))
+
+# Comprobamos la modificación.
+musica %>% count(suscripcion, plataforma)
+
+    # ___ Variable: horas diarias ___
+
+# El formulario permitía seleccionar varias opciones.
+# Para las respuestas con varios valores consecutivos, utilizamos su media como estimación de las horas diarias.
+# Transformamos las respuestas en valores numéricos.
+
+musica <- musica %>%
+  mutate(horas_diarias = recode(horas_diarias,
+                                "0" = 0,
+                                "1" = 1,
+                                "2" = 2,
+                                "3" = 3,
+                                "4" = 4,
+                                "5" = 5,
+                                "6" = 6,
+                                "7" = 7,
+                                "8" = 8,
+                                "1, 2" = 1.5,
+                                "2, 3" = 2.5,
+                                "3, 4" = 3.5,
+                                "3, 4, 5" = 4,
+                                "4, 5" = 4.5,
+                                "4, 5, 6" = 5,
+                                ", 4" = 4))
+
+# Detectamos un dato faltante tras la recodificación.
+# Consultamos el formulario original y comprobamos que la respuesta del encuestado era de 4 horas diarias.
+# Recuperamos el valor original mediante su marca temporal.
+
+musica <- musica %>%
+  mutate(horas_diarias = ifelse(
+    marca_temporal == "10/26/2026 20:44:13",
+    4, horas_diarias))
+
+# Comprobamos la modificación.
+musica %>% count(horas_diarias)
+
+# Comprobamos que no quedan datos faltantes.
+n_miss(musica$horas_diarias)
+
+    # ___ Variable: dias semanales ___
+
+# El formulario permitía seleccionar varias opciones.
+# Para las respuestas múltiples, conservamos el mayor valor seleccionado, manteniendo el carácter discreto de la variable.
+# Transformamos las respuestas en valores numéricos.
+
+musica <- musica %>%
+  mutate(dias_semanales = recode(dias_semanales,
+                                 "0" = 0,
+                                 "1" = 1,
+                                 "2" = 2,
+                                 "3" = 3,
+                                 "4" = 4,
+                                 "5" = 5,
+                                 "6" = 6,
+                                 "7" = 7,
+                                 "3, 4" = 4,
+                                 "5, 6" = 6,
+                                 "6, 7" = 7))
+
+# Comprobamos la modificación.
+musica %>% count(dias_semanales)
+
+  # ___ VARIABLES CUALITATIVAS ORDINALES ___
+  # popularidad, satisfaccion, predisposicion
+
+# Son variables cualitativas ordinales, ya que sus respuestas representan niveles ordenados del 1 al 5.
+
+# Definimos los niveles de las variables.
+niveles <- c(1, 2, 3, 4, 5)
+
+# Transformamos las variables en factores ordenados.
+
+musica$popularidad <- factor(musica$popularidad,
+                             levels = niveles,
+                             ordered = TRUE)
+
+musica$satisfaccion <- factor(musica$satisfaccion,
+                              levels = niveles,
+                              ordered = TRUE)
+
+musica$predisposicion <- factor(musica$predisposicion,
+                                levels = niveles,
+                                ordered = TRUE)
+
+# Comprobamos la modificación.
+musica %>% count(popularidad)
+musica %>% count(satisfaccion)
+musica %>% count(predisposicion)
