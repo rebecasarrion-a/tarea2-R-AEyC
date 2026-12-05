@@ -12,9 +12,9 @@ knitr::opts_chunk$set(echo = TRUE)
 
   -Preguntas analíticas:
   
-   1.1 : ¿Varían las horas semanales según el año universitario del estudiante?¿Coincide el tiempo medio de escucha semanal de la muestra con el de estudios previos?
+   1.1 : ¿Varían las horas semanales según el año universitario del estudiante?
    
-   1.2 : ¿Existe una relación entre edad y tiempo dedicado a escuchar música del estudiante?
+   1.2 : ¿Existe una relación entre edad y tiempo dedicado a escuchar música del estudiante? ¿Coincide el tiempo medio de escucha semanal de la muestra con el de estudios previos?
 
 
 
