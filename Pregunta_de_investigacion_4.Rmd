@@ -35,18 +35,59 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ```{r tabla-4-1}
 
+datos_4_1 <- musica %>%
+  select(edad, gasto_anual, suscripcion)
 ```
 
-### Análisis estadístico univariante
+### Distribución de la edad del alumnado
+Analizamos la distribución de la edad de los estudiantes mediante una tabla de frecuencias, un gráfico de barras y el cálculo de medidas descriptivas de centralización, posición y dispersión.
 
-```{r univariante-4-1}
+```{r distribucion-edad}
 
+#Tabla de frecuencias
+
+tabla_frec_edad <- datos_4_1 %>%
+  freq(edad, report.nas = FALSE)
+
+tabla_frec_edad
+
+#Gráfico de barras
+
+ggplot(datos_4_1, aes(x = edad)) +
+  geom_bar(color = "darkblue", fill = "steelblue", width = 0.5) +
+  xlab("Edad (años)") +
+  ylab("Frecuencia absoluta") +
+  theme_light()
+
+#Medidas descriptivas
+
+medidas_edad <- datos_4_1 %>%
+  summarise(
+    Media = round(mean(edad), 2),
+    Mediana = median(edad),
+    Minimo = min(edad),
+    Maximo = max(edad),
+    Rango = max(edad) - min(edad),
+    Varianza = round(var(edad), 2),
+    Desviacion_tipica = round(sd(edad), 2),
+    Q1 = quantile(edad, 0.25),
+    Q3 = quantile(edad, 0.75),
+    RIC = IQR(edad)
+  )
+
+medidas_edad
 ```
 
-### Análisis estadístico bivariante
+### Distribución del gasto anual en música
 
-```{r bivariante-4-1}
+```{r distribucion-gasto}
 
+#Tabla de frecuencias
+
+tabla_frec_gasto <- datos_4_1 %>%
+  freq(gasto_anual, report.nas = FALSE)
+
+tabla_frec_gasto
 ```
 
 ### Interpretación de los resultados
