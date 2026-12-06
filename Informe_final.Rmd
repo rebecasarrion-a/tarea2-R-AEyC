@@ -11,16 +11,6 @@ knitr::opts_chunk$set(echo = TRUE)
 
 
 ```{r cargar-datos, include=FALSE}
-#Cargamos las librerías comunes
-paquetes <- c("dplyr", "ggplot2", "knitr", "forcats", "tidyr")
-
-faltantes <- paquetes[!(paquetes %in% rownames(install.packages()))]
-if (length(faltantes) > 0) {
-  install.packages(faltantes)
-}
-
-
-invisible(lapply(paquetes, library, character.only))
 
 #Importamos la base de datos
 
