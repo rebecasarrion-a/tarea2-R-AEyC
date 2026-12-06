@@ -2,7 +2,7 @@
 title: "Pregunta_de_investigacion_1"
 ---
 
-```{r setup, include=FALSE}
+```{r setup-1, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 

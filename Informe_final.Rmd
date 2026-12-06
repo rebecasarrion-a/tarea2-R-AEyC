@@ -11,12 +11,35 @@ knitr::opts_chunk$set(echo = TRUE)
 
 
 ```{r cargar-datos, include=FALSE}
-#Cargamos las librerías comunes
+# Cargamos las librerías comunes.
+library(dplyr)
+library(ggplot2)
+library(naniar)
+library(summarytools)
 
-#Importamos la base de datos
+# Importamos la base de datos limpia.
+musica <- read.table(
+  "musica_limpia.csv",
+  header = TRUE,
+  sep = ";"
+)
 
+# Definimos los niveles de las variables ordinales.
+niveles <- c(1, 2, 3, 4, 5)
+
+# Recuperamos los factores ordenados.
+musica$popularidad <- factor(musica$popularidad,
+                             levels = niveles,
+                             ordered = TRUE)
+
+musica$satisfaccion <- factor(musica$satisfaccion,
+                              levels = niveles,
+                              ordered = TRUE)
+
+musica$predisposicion <- factor(musica$predisposicion,
+                                levels = niveles,
+                                ordered = TRUE)
 ```
-
 
 # LIMPIEZA DE LA BASE DE DATOS
 

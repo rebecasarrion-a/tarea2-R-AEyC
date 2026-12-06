@@ -432,3 +432,107 @@ gg_miss_var(musica)
 
 # Decidimos conservar los NA sin realizar una imputación de valores ni eliminar encuestas completas.
 # En cada análisis estadístico utilizaremos las observaciones válidas de las variables estudiadas.
+
+
+# DETECCIÓN DE VALORES ATÍPICOS (OUTLIERS)
+
+# Utilizamos diagramas de caja y bigotes para detectar posibles valores atípicos en las variables cuantitativas.
+
+  # ___ Variable: edad ___
+
+ggplot(musica, aes(y = edad)) +
+  geom_boxplot()
+
+# CONCLUSIÓN:
+# No se detectan valores atípicos en la variable edad.
+# Por tanto, conservamos todas sus observaciones.
+
+  # ___ Variable: anios_universidad ___
+
+ggplot(musica, aes(y = anios_universidad)) +
+  geom_boxplot()
+
+# CONCLUSIÓN:
+# Se detecta un valor atípico correspondiente a 4 años en la universidad.
+# Dado que se trata de una respuesta coherente con la edad y el grado del estudiante, conservamos el valor.
+
+  # ___ Variable: horas_diarias ___
+
+ggplot(musica, aes(y = horas_diarias)) +
+  geom_boxplot()
+
+# CONCLUSIÓN:
+# Se detectan valores atípicos correspondientes a 8 horas diarias de escucha de música.
+# Aunque son valores elevados, representan respuestas posibles y no necesariamente erróneas.
+# Por tanto, conservamos estas observaciones.
+
+  # ___ Variable: dias_semanales ___
+
+ggplot(musica, aes(y = dias_semanales)) +
+  geom_boxplot()
+
+# CONCLUSIÓN:
+# Se detectan valores atípicos correspondientes a 0 y 1 días semanales de escucha de música.
+# Ambos valores son posibles dentro del rango de la variable, por lo que conservamos las observaciones.
+
+  # ___ Variable: num_aplicaciones ___
+
+ggplot(musica, aes(y = num_aplicaciones)) +
+  geom_boxplot()
+
+# CONCLUSIÓN:
+# Se detecta un valor atípico correspondiente a 7 aplicaciones musicales.
+# Aunque es un valor poco frecuente, se trata de una respuesta posible, por lo que lo conservamos.
+
+  # ___ Variable: num_idiomas ___
+
+ggplot(musica, aes(y = num_idiomas)) +
+  geom_boxplot()
+
+# CONCLUSIÓN:
+# Se detectan valores atípicos correspondientes a 5 y 6 idiomas.
+# Son respuestas posibles y las conservamos.
+
+  # ___ Variable: gasto_anual ___
+
+ggplot(musica, aes(y = gasto_anual)) +
+  geom_boxplot()
+
+# CONCLUSIÓN:
+# Se detectan valores atípicos correspondientes a un gasto anual de 500 euros.
+# Teniendo en cuenta que el gasto incluye suscripciones, conciertos, festivales y merchandising, consideramos
+# que es un importe posible y conservamos las observaciones.
+
+  # ___ Variable: num_artistas ___
+
+ggplot(musica, aes(y = num_artistas)) +
+  geom_boxplot()
+
+# CONCLUSIÓN:
+# No se detectan valores atípicos en la variable, por lo que conservamos todas sus observaciones.
+
+# CONCLUSIÓN FINAL:
+# Tras revisar estos valores, consideramos que son respuestas posibles
+# y que no existen motivos suficientes para considerarlas erróneas.
+# Por tanto, decidimos conservar todos los valores
+# atípicos para no perder información ni introducir
+# sesgos en los análisis posteriores.
+
+
+# EXPORTACIÓN DE LA BASE DE DATOS LIMPIA
+
+# Excluimos la marca temporal del archivo destinado al análisis, ya que no es necesaria para responder
+# a las preguntas de investigación.
+
+musica_limpia <- musica %>%
+  select(-marca_temporal)
+
+# Guardamos la base de datos limpia en un nuevo CSV.
+
+write.table(musica_limpia,
+            "musica_limpia.csv",
+            sep = ";",
+            row.names = FALSE)
+
+dim(musica_limpia)
+n_miss(musica_limpia)
