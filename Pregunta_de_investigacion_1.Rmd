@@ -31,8 +31,6 @@ La tabla de variables que recoge las tres variables
 
 ```{r tabla-1-1}
 
-source("tarea2.R")
-
 datos <- musica %>%
   mutate(
     anios = ifelse(anios_universidad > 3, "Más de 3", as.character(anios_universidad)),
@@ -53,8 +51,8 @@ knitr::kable(
 ```
 
 #EVOLUCIÓN POR AÑOS
-El cálculo por cada año (1,2,3, más de 3)
-Para poder responder a la pregunta analítica, se calcula la media, mediana y moda de cada año
+El cálculo por cada año (1,2,3, más de 3).
+Para poder responder a la pregunta analítica, se calcula la media, mediana y moda de cada año.
 
 ```{r tabla-por-anio}
 library(dplyr)
@@ -66,17 +64,6 @@ calcular_moda <- function(x) {
 valores_unicos[which.max(tabulate(match(x,valores_unicos)))]
 }
 
-datos <- data.frame(
-  anios = ifelse(anios_universidad > 3, "Más de 3",
-                 as.character(anios_universidad)),
-  horas_diarias = horas_diarias,
-  dias_semanales = dias_semanales,
-  horas_semanales = horas_semanales
-  
-)
-
-datos$anios <- factor(datos$anios, levels = c("1", "2", "3", "Más de 3"))
-
 
 tabla_1_1 <- datos %>%
   filter(!is.na(anios)) %>%
@@ -85,7 +72,7 @@ tabla_1_1 <- datos %>%
     n = n(),
     Media = mean(horas_semanales, na.rm = TRUE),
     Mediana = median(horas_semanales, na.rm = TRUE),
-    IQR = round(IQR(horas_semanales, na.rm = TRUE, 2)),
+    IQR = round(IQR(horas_semanales, na.rm = TRUE), 2),
     Moda = calcular_moda(horas_semanales)
   )
 
@@ -112,7 +99,7 @@ library(ggplot2)
 datos_box <- datos %>%
   filter(!is.na(anios), !is.na(horas_semanales))
  
-ggplot(datos, aes(x = anios, y = horas_semanales)) +
+ggplot(datos_box, aes(x = anios, y = horas_semanales)) +
   geom_boxplot(fill = "grey90", outlier.shape = NA) +
   geom_jitter(width = 0.15, alpha = 0.6, shape = 18, size = 3, color = "black") +
   labs(

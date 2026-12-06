@@ -6,42 +6,6 @@ title: "Pregunta_de_investigacion_4"
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-<<<<<<< HEAD
-=======
-title: "Pregunta_de_negocio_4"
->>>>>>> 1d3bb3b5f8fc975633cad92b0336b8323e195e53:Pregunta_de_negocio_4.Rmd
----
-
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-```
-
-#PREGUNTAS
-
--Pregunta de investigación 4: ¿Cómo se relacionan las características y preferencias musicales del alumnado con el gasto destinado al consumo musical y la satisfacción asociada a la asistencia a eventos musicales?
-
-  -Preguntas analíticas:
-  
-  4.1: ¿Existe relación entre la edad del estudiante y su nivel de gasto anual destinado al consumo musical?
-  
-  4.2: ¿Existen diferencias en el nivel y la distribución del gasto musical según el género del alumnado?
-  
-  4.3: ¿Influye el género musical principal del encuestado en el nivel de satisfacción al asistir a conciertos?
-
-#PREGUNTA ANALÍTICA 4.1
-¿Existe relación entre la edad del estudiante y su nivel de gasto anual destinado al consumo musical?
-
-#Variables necesitadas
--EDAD
--GASTO ANUAL EN CONSUMO MUSICAL (productos, plataformas de pago, etc.)
-
-#Tabla de las variables
-
-```{r }
-
-```
-
-=======
 # PREGUNTAS
 
 **Pregunta de investigación 4:**
@@ -55,6 +19,7 @@ knitr::opts_chunk$set(echo = TRUE)
 - 4.2. ¿Existen diferencias en el nivel y la distribución del gasto musical según el género del alumnado?
 
 - 4.3. ¿Influye el género musical principal del encuestado en el nivel de satisfacción al asistir a conciertos?
+
 
 ## PREGUNTA ANALÍTICA 4.1
 
@@ -146,5 +111,3 @@ knitr::opts_chunk$set(echo = TRUE)
 ```
 
 ### Interpretación de los resultados
-
->>>>>>> 57e1e3a2ad9c80a9722b193e9f50597260256183
