@@ -88,10 +88,125 @@ tabla_frec_gasto <- datos_4_1 %>%
   freq(gasto_anual, report.nas = FALSE)
 
 tabla_frec_gasto
+
+# Gráfico de barras
+
+ggplot(datos_4_1, aes(x = factor(gasto_anual))) +
+  geom_bar(color = "darkblue", fill = "steelblue", width = 0.5) +
+  xlab("Gasto anual en música (€)") +
+  ylab("Frecuencia absoluta") +
+  theme_light()
+
+# Medidas descriptivas del gasto anual
+
+medidas_gasto <- datos_4_1 %>%
+  summarise(
+    Media = round(mean(gasto_anual), 2),
+    Mediana = median(gasto_anual),
+    Minimo = min(gasto_anual),
+    Maximo = max(gasto_anual),
+    Rango = max(gasto_anual) - min(gasto_anual),
+    Varianza = round(var(gasto_anual), 2),
+    Desviacion_tipica = round(sd(gasto_anual), 2),
+    Q1 = quantile(gasto_anual, 0.25),
+    Q3 = quantile(gasto_anual, 0.75),
+    RIC = IQR(gasto_anual)
+  )
+
+medidas_gasto
 ```
 
-### Interpretación de los resultados
+### Suscripción a plataformas de pago
+Analizamos la distribución del alumnado según esté o no suscrito a alguna plataforma de música de pago mediante una tabla de frecuencias y un gráfico de barras.
 
+```{r distribucion-suscripcion}
+# Tabla de frecuencias: suscripción
+
+tabla_frec_suscripcion <- datos_4_1 %>%
+  freq(suscripcion, report.nas = FALSE)
+
+tabla_frec_suscripcion
+
+# Gráfico de barras
+
+ggplot(datos_4_1, aes(x = suscripcion)) +
+  geom_bar(color = "darkblue", fill = "steelblue", width = 0.5) +
+  xlab("Suscripción a plataformas de pago") +
+  ylab("Frecuencia absoluta") +
+  theme_light()
+```
+
+### Relación entre la edad y el gasto anual en música
+Calculamos las medidas descriptivas del gasto anual destinado al consumo musical para cada edad del alumnado, con el objetivo de identificar posibles diferencias en el nivel y la distribución del gasto.
+
+```{r relacion-edad-gasto}
+# Medidas descriptivas del gasto por edad
+
+medidas_gasto_edad <- datos_4_1 %>%
+  group_by(edad) %>%
+  summarise(
+    n = n(),
+    Media = round(mean(gasto_anual), 2),
+    Mediana = median(gasto_anual),
+    Minimo = min(gasto_anual),
+    Maximo = max(gasto_anual),
+    Desviacion_tipica = round(sd(gasto_anual), 2),
+    RIC = IQR(gasto_anual)
+  )
+
+medidas_gasto_edad
+
+# Diagrama de cajas del gasto por edad
+
+ggplot(datos_4_1, aes(x = factor(edad), y = gasto_anual)) +
+  geom_boxplot(fill = "steelblue", outlier.colour = "red") +
+  xlab("Edad (años)") +
+  ylab("Gasto anual en música (€)") +
+  theme_light()
+
+# Gráfico de dispersión
+
+ggplot(datos_4_1, aes(x = edad, y = gasto_anual)) +
+  geom_point(color = "steelblue", size = 3) +
+  xlab("Edad (años)") +
+  ylab("Gasto anual en música (€)") +
+  theme_light()
+
+# Coeficiente de correlación de Spearman
+
+round(cor(datos_4_1$edad, datos_4_1$gasto_anual,
+    method = "spearman"), 3)
+```
+
+## Relación entre la suscripción y el gasto anual en música
+
+Comparamos el nivel y la distribución del gasto anual destinado al consumo musical entre los estudiantes suscritos a plataformas de pago y aquellos que no están suscritos.
+
+```{r relacion-suscripcion-gasto}
+# Medidas descriptivas del gasto según la suscripción
+
+medidas_gasto_suscripcion <- datos_4_1 %>%
+  group_by(suscripcion) %>%
+  summarise(
+    n = n(),
+    Media = round(mean(gasto_anual), 2),
+    Mediana = median(gasto_anual),
+    Minimo = min(gasto_anual),
+    Maximo = max(gasto_anual),
+    Desviacion_tipica = round(sd(gasto_anual), 2),
+    RIC = IQR(gasto_anual)
+  )
+
+medidas_gasto_suscripcion
+
+# Diagrama de cajas
+
+ggplot(datos_4_1, aes(x = suscripcion, y = gasto_anual)) +
+  geom_boxplot(fill = "steelblue", outlier.colour = "red") +
+  xlab("Suscripción a plataformas de pago") +
+  ylab("Gasto anual en música (€)") +
+  theme_light()
+```
 
 ## PREGUNTA ANALÍTICA 4.2
 
