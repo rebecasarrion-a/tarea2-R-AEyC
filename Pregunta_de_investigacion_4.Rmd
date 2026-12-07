@@ -120,6 +120,7 @@ medidas_gasto
 Analizamos la distribución del alumnado según esté o no suscrito a alguna plataforma de música de pago mediante una tabla de frecuencias y un gráfico de barras.
 
 ```{r distribucion-suscripcion}
+
 # Tabla de frecuencias: suscripción
 
 tabla_frec_suscripcion <- datos_4_1 %>%
@@ -140,6 +141,7 @@ ggplot(datos_4_1, aes(x = suscripcion)) +
 Calculamos las medidas descriptivas del gasto anual destinado al consumo musical para cada edad del alumnado, con el objetivo de identificar posibles diferencias en el nivel y la distribución del gasto.
 
 ```{r relacion-edad-gasto}
+
 # Medidas descriptivas del gasto por edad
 
 medidas_gasto_edad <- datos_4_1 %>%
@@ -183,6 +185,7 @@ round(cor(datos_4_1$edad, datos_4_1$gasto_anual,
 Comparamos el nivel y la distribución del gasto anual destinado al consumo musical entre los estudiantes suscritos a plataformas de pago y aquellos que no están suscritos.
 
 ```{r relacion-suscripcion-gasto}
+
 # Medidas descriptivas del gasto según la suscripción
 
 medidas_gasto_suscripcion <- datos_4_1 %>%
@@ -229,6 +232,7 @@ datos_4_2 <- musica %>%
 Analizamos la distribución del alumnado según su género mediante una tabla de frecuencias y un gráfico de barras.
 
 ```{r distribucion-genero}
+
 # Tabla de frecuencias: género
 
 tabla_frec_genero <- datos_4_2 %>%
@@ -247,6 +251,41 @@ datos_4_2 %>%
   theme_light()
 ```
 
+### Relación entre el género y el gasto anual en música
+Para este análisis, seleccionamos las dos categorías de género con suficiente representación en la muestra (Hombre, Mujer).
+
+```{r relacion-genero-gasto}
+
+# Selección de los grupos de comparación
+
+datos_genero_gasto <- datos_4_2 %>%
+  filter(genero %in% c("Hombre", "Mujer"))
+
+# Medidas descriptivas del gasto según el género
+
+medidas_gasto_genero <- datos_genero_gasto %>%
+  group_by(genero) %>%
+  summarise(
+    n = n(),
+    Media = round(mean(gasto_anual), 2),
+    Mediana = median(gasto_anual),
+    Minimo = min(gasto_anual),
+    Maximo = max(gasto_anual),
+    Desviacion_tipica = round(sd(gasto_anual), 2),
+    RIC = IQR(gasto_anual)
+  )
+
+medidas_gasto_genero
+
+# Diagrama de cajas
+
+ggplot(datos_genero_gasto, aes(x = genero, y = gasto_anual)) +
+  geom_boxplot(fill = "steelblue", outlier.colour = "red") +
+  xlab("Género") +
+  ylab("Gasto anual en música (€)") +
+  theme_light()
+```
+
 ## PREGUNTA ANALÍTICA 4.3
 
 ¿Influye el género musical principal del encuestado en el nivel de satisfacción al asistir a conciertos?
@@ -260,7 +299,123 @@ datos_4_2 %>%
 ### Tabla de las variables
 
 ```{r tabla-4-3}
+datos_4_3 <- musica %>%
+  select(genero_musical, asistencia, satisfaccion)
 
 ```
 
-###
+### Distribución de las preferencias musicales
+Analizamos los géneros musicales más escuchados por el alumnado mediante una tabla de frecuencias y un gráfico de barras.
+
+```{r distribucion-genero-musical}
+
+# Tabla de frecuencias: género musical
+
+tabla_frec_genero_musical <- datos_4_3 %>%
+  freq(genero_musical, report.nas = FALSE)
+
+tabla_frec_genero_musical
+
+# Gráfico de barras
+
+ggplot(datos_4_3, aes(x = genero_musical)) +
+  geom_bar(color = "darkblue", fill = "steelblue", width = 0.5) +
+  xlab("Género musical") +
+  ylab("Frecuencia absoluta") +
+  coord_flip() +
+  theme_light()
+```
+
+### Asistencia a conciertos y festivales
+Analizamos la distribución del alumnado según haya asistido o no a algún concierto o festival durante el último año.
+
+```{r distribucion-asistencia}
+
+# Tabla de frecuencias: asistencia
+
+tabla_frec_asistencia <- datos_4_3 %>%
+  freq(asistencia, report.nas = FALSE)
+
+tabla_frec_asistencia
+
+# Gráfico de barras
+
+ggplot(datos_4_3, aes(x = asistencia)) +
+  geom_bar(color = "darkblue", fill = "steelblue", width = 0.5) +
+  xlab("Asistencia a conciertos o festivales") +
+  ylab("Frecuencia absoluta") +
+  theme_light()
+```
+
+### Distribución del nivel de satisfacción
+Analizamos el nivel de satisfacción con los eventos musicales entre los estudiantes que han asistido a algún concierto o festival durante el último año.
+
+```{r distribucion-satisfaccion}
+
+# Selección de los estudiantes asistentes
+
+datos_asistentes <- datos_4_3 %>%
+  filter(asistencia == "Sí", !is.na(satisfaccion))
+
+# Tabla de frecuencias: satisfacción
+
+tabla_frec_satisfaccion <- datos_asistentes %>%
+  freq(satisfaccion, report.nas = FALSE)
+
+tabla_frec_satisfaccion
+
+# Gráfico de barras
+
+ggplot(datos_asistentes, aes(x = satisfaccion)) +
+  geom_bar(color = "darkblue", fill = "steelblue", width = 0.5) +
+  xlab("Nivel de satisfacción") +
+  ylab("Frecuencia absoluta") +
+  theme_light()
+```
+
+### Relación entre el género musical y el nivel de satisfacción
+Analizamos la relación entre el género musical principal del alumnado y su nivel de satisfacción con los eventos musicales mediante tablas de contingencia y un gráfico de barras apiladas.
+
+```{r relacion-genero-satisfaccion}
+
+# Tabla de frecuencias absolutas
+
+tabla_absoluta_4_3 <- table(datos_asistentes$genero_musical,
+                           datos_asistentes$satisfaccion)
+
+tabla_absoluta_4_3
+
+# Tabla de frecuencias con marginales
+
+tabla_marginales_4_3 <- addmargins(tabla_absoluta_4_3)
+
+tabla_marginales_4_3
+
+# Tabla de frecuencias relativas
+
+tabla_relativa_4_3 <- round(prop.table(tabla_absoluta_4_3), 4)
+
+tabla_relativa_4_3
+
+# Tabla de porcentajes condicionados
+
+tabla_condicionada_4_3 <- round(prop.table(tabla_absoluta_4_3,
+                                          margin = 1) * 100, 2)
+
+tabla_condicionada_4_3
+
+# Preparación de los datos para el gráfico
+
+tabla_grafico_4_3 <- data.frame(tabla_absoluta_4_3)
+
+# Gráfico de barras apiladas
+
+ggplot(tabla_grafico_4_3, aes(x = Var1, y = Freq, fill = Var2)) +
+  geom_bar(stat = "identity", position = "fill") +
+  scale_y_continuous(labels = scales::percent) +
+  xlab("Género musical") +
+  ylab("Porcentaje") +
+  labs(fill = "Nivel de satisfacción") +
+  coord_flip() +
+  theme_light()
+```
