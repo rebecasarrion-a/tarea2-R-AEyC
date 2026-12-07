@@ -19,14 +19,9 @@ musica <- read.table(
   sep = ";"
 )
 
-# Visualizamos la estructura de la base de datos.
+# Estructura y dimensiones de la base de datos
 str(musica)
-
-# Visualizamos las variables.
-glimpse(musica)
-
-# Número de filas y columnas.
-dim(musica)
+dim(musica)   # Número de filas y columnas.
 
 
 # RENOMBRAR LAS VARIABLES
@@ -99,7 +94,6 @@ nrow(musica[duplicated(musica[, -1]),])
 # No se han detectado encuestas duplicadas, ni considerando ni excluyendo la marca temporal.
 # Por tanto, no eliminamos ninguna encuesta por duplicidad.
 
-#_________________
 
 # *TRANSFORMACIÓN PREVIA DE LA VARIABLE EDAD*
 
@@ -118,47 +112,31 @@ musica <- musica %>%
 # Comprobamos la modificación.
 musica %>% count(edad)
 
-#_________________
-
 
 # DETECCIÓN DE RESPUESTAS INCOHERENTES
 
-# 1. Comprobamos la relación entre la asistencia a conciertos con el nivel de satisfacción.
+# 1. Relación entre la asistencia a conciertos con el nivel de satisfacción.
 # La satisfacción era una pregunta condicionada a quiénes asistieron a conciertos.
 
 musica %>% count(asistencia, satisfaccion)
 
-# Revisamos las respuestas de quienes no han asistido a conciertos durante el último año.
-
-musica %>%
-  filter(asistencia == "No") %>%
-  select(asistencia, satisfaccion)
-
-# 2. Comprobamos la relación entre la suscripción de pago y la plataforma musical principal.
-# La plataforma musical principal era una pregunta condicionada a quiénes pagan una suscripción a ella.
+# 2. Relación entre la suscripción de pago y la plataforma musical principal.
+# La plataforma musical principal era una pregunta condicionada a quienes tenían una suscripción de pago.
 
 musica %>% count(suscripcion, plataforma)
 
-# Revisamos las respuestas de quienes no tienen una suscripción de pago.
-
-musica %>%
-  filter(suscripcion == "No") %>%
-  select(suscripcion, plataforma)
-
-# 3. Comprobamos la relación entre el grado universitario y los años que lleva el estudiante en la universidad.
-# En el grado de Ciencia de Datos e Inteligencia Artificial sus estudiantes pueden llevar un máximo de 3 años estudiando.
+# 3. Relación entre el grado universitario y los años en la universidad.
+# En el grado de Ciencia de Datos e Inteligencia Artificial,
+# los estudiantes pueden llevar un máximo de 3 años en la carrera.
 
 musica %>% count(grado, anios_universidad)
-
-# Revisamos las respuestas que superan los 3 años para comprobar a qué grado pertenecen.
 
 musica %>%
   filter(anios_universidad > 3) %>%
   select(grado, edad, anios_universidad)
 
-# 4. Comprobamos la coherencia entre la edad del estudiante y los años que lleva en la universidad.
-# Calculamos la edad aproximada de inicio y establecemos los 17 años como edad mínima razonable de referencia
-# para detectar posibles respuestas incoherentes.
+# 4. Coherencia entre la edad y los años en la universidad.
+# Calculamos la edad aproximada de inicio y establecemos los 17 años como edad mínima de referencia.
 
 musica %>%
   mutate(edad_inicio = edad - anios_universidad + 1) %>%
@@ -313,9 +291,6 @@ musica <- musica %>%
 # Comprobamos la modificación.
 musica %>% count(horas_diarias)
 
-# Comprobamos que no quedan datos faltantes.
-n_miss(musica$horas_diarias)
-
     # ___ Variable: dias semanales ___
 
 # El formulario permitía seleccionar varias opciones.
@@ -362,9 +337,6 @@ musica <- musica %>%
 # Comprobamos la modificación.
 musica %>% count(anios_universidad)
 
-# Comprobamos el número de datos faltantes.
-n_miss(musica$anios_universidad)
-
   # ___ VARIABLES CUALITATIVAS ORDINALES ___
   # popularidad, satisfaccion, predisposicion
 
@@ -404,23 +376,13 @@ dim(musica)
 
 # ESTUDIO DE DATOS FALTANTES
 
-# Número total de datos faltantes.
-n_miss(musica)
+# Número de encuestas con algún dato faltante
 
-# Número de datos faltantes en cada encuesta.
-n_miss_row(musica)
+sum(n_miss_row(musica) > 0)
 
-# Número de datos no faltantes en cada encuesta.
-n_complete_row(musica)
+# Número de encuestas completas
 
-# Proporción de datos faltantes.
-prop_miss(musica)
-
-# Número y porcentaje de datos faltantes por variable.
-miss_var_summary(musica)
-
-# Representación gráfica de los datos faltantes por variable.
-gg_miss_var(musica)
+sum(n_miss_row(musica) == 0)
 
 # CONCLUSIÓN:
 # Se han detectado 68 datos faltantes, que representan aproximadamente el 4,50 % del total de datos.

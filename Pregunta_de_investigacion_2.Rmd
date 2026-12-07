@@ -4,6 +4,7 @@ title: "Pregunta_de_investigacion_2"
 
 ```{r setup-2, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+
 library(tidyverse)
 library(knitr)
 
