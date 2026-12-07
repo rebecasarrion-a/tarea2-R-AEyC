@@ -44,14 +44,14 @@ Analizamos la distribución de la edad de los estudiantes mediante una tabla de 
 
 ```{r distribucion-edad}
 
-#Tabla de frecuencias
+# Tabla de frecuencias
 
 tabla_frec_edad <- datos_4_1 %>%
   freq(edad, report.nas = FALSE)
 
 tabla_frec_edad
 
-#Gráfico de barras
+# Gráfico de barras
 
 ggplot(datos_4_1, aes(x = edad)) +
   geom_bar(color = "darkblue", fill = "steelblue", width = 0.5) +
@@ -59,7 +59,7 @@ ggplot(datos_4_1, aes(x = edad)) +
   ylab("Frecuencia absoluta") +
   theme_light()
 
-#Medidas descriptivas
+# Medidas descriptivas
 
 medidas_edad <- datos_4_1 %>%
   summarise(
@@ -79,10 +79,11 @@ medidas_edad
 ```
 
 ### Distribución del gasto anual en música
+Analizamos la distribución del gasto anual destinado al consumo musical mediante una tabla de frecuencias, un gráfico de barras y el cálculo de medidas descriptivas de centralización, posición y dispersión.
 
 ```{r distribucion-gasto}
 
-#Tabla de frecuencias
+# Tabla de frecuencias
 
 tabla_frec_gasto <- datos_4_1 %>%
   freq(gasto_anual, report.nas = FALSE)
@@ -138,7 +139,7 @@ ggplot(datos_4_1, aes(x = suscripcion)) +
 ```
 
 ### Relación entre la edad y el gasto anual en música
-Calculamos las medidas descriptivas del gasto anual destinado al consumo musical para cada edad del alumnado, con el objetivo de identificar posibles diferencias en el nivel y la distribución del gasto.
+Calculamos las medidas descriptivas del gasto anual para cada edad y representamos su distribución mediante diagramas de cajas y un gráfico de dispersión. Calculamos también el coeficiente de correlación de Spearman para estudiar la relación entre ambas variables.
 
 ```{r relacion-edad-gasto}
 
@@ -180,8 +181,7 @@ round(cor(datos_4_1$edad, datos_4_1$gasto_anual,
     method = "spearman"), 3)
 ```
 
-## Relación entre la suscripción y el gasto anual en música
-
+### Relación entre la suscripción y el gasto anual en música
 Comparamos el nivel y la distribución del gasto anual destinado al consumo musical entre los estudiantes suscritos a plataformas de pago y aquellos que no están suscritos.
 
 ```{r relacion-suscripcion-gasto}
@@ -252,7 +252,7 @@ datos_4_2 %>%
 ```
 
 ### Relación entre el género y el gasto anual en música
-Para este análisis, seleccionamos las dos categorías de género con suficiente representación en la muestra (Hombre, Mujer).
+Para este análisis, seleccionamos las dos categorías de género con suficiente representación en la muestra. Excluimos la categoría «Otro» debido a su reducido número de observaciones, la categoría «Prefiero no decirlo» y los valores faltantes. Comparamos el nivel y la distribución del gasto anual entre hombres y mujeres mediante medidas descriptivas y diagramas de cajas.
 
 ```{r relacion-genero-gasto}
 
@@ -382,8 +382,6 @@ Analizamos la relación entre el género musical principal del alumnado y su niv
 
 tabla_absoluta_4_3 <- table(datos_asistentes$genero_musical,
                            datos_asistentes$satisfaccion)
-
-tabla_absoluta_4_3
 
 # Tabla de frecuencias con marginales
 
