@@ -1,6 +1,9 @@
 ---
-title: "Informe definitivo"
-author: "Grupo de investigación"
+title: "Informe académico"
+author: "Fernández Molina, Iset
+         Liu, Wuyan Elena
+         Sarrión Alonso, Rebeca
+         Yang, Shu Chen"
 output: html_document
 ---
 

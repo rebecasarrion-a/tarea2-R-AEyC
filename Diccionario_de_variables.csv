@@ -10,7 +10,7 @@ genero - categorica nominal - genero con el que se identifica el encuestado; el 
 genero_musical - categorica nominal - genero musical que mas escucha el encuestado; ej: Rap
 grado - categorica nominal - grado universitario en el que esta matriculado; ej:Biotecnologia
 horas_diarias - numerica continua -  horas diarias dedicadas a la escucha de musica; si se han elegido dos o mas opciones, se hace la media de estas; ej: 1.5
-#horas_semanales - numerica continua - 
+horas_semanales - numerica continua - tiempo total estimado de escucha de musica a la semana (horas/semana); calculado como el producto de horas_diarias y dias_semanales; ej: 35
 idioma - categorica nominal - idioma predominante en la que se escucha musica; ej: Ingles
 marca_temporal - fecha/hora - marca temporal en que se realizo la encuesta, no es usada para el calculo estadistico
 merchandising - categorica nominal - si el encuestado compra productos de merchandising; ej: no
@@ -18,8 +18,8 @@ nacionalidad - categorica nominal - la nacionalidad del encuestado; depuración 
 num_aplicaciones - numerica discreta - numero de applicaciones de reproduccion musical; ej: 2
 num_idiomas - numerica discreta; numero de idiomas en las que escucha musica; ej: 2
 plataforma - categorica nominal - plataforma predominate de reproduccion musical; ej: Spotify
-#popularidad - categorica ordinal - popularidad que se le atribuye al genero musical que mas escucha; ej: 2
-#predisposicion - categorica ordinal - prediposicion del encuestado a escuchar nuevos estilos de musica; ej: 1 
-#satisfaccion - categorica ordinal - satisfaccion en los eventos musicales; ej: 1
+popularidad - categorica ordinal - popularidad que se le atribuye al genero musical que mas escucha; ej: 2 (Poco popular)
+predisposicion - categorica ordinal - prediposicion del encuestado a escuchar nuevos estilos de musica; ej: 1 (Muy baja)
+satisfaccion - categorica ordinal - satisfaccion en los eventos musicales; ej: 1 (Muy poco)
 suscripcion - categorica nominal - si esta suscrito a alguna plataforma de reproduccion de musica; ej: no
 tramos_edad - categorica - agrupacion de edad en niveles "17","18","19","20","21","Mas de 21"

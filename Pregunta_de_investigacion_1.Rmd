@@ -44,6 +44,7 @@ Para poder responder a la pregunta, calculamos la media, la mediana, la moda y e
 ```{r tabla-por-anio}
 
 library(modeest)
+library(dplyr)
 
 # Función para calcular la moda
 
@@ -66,12 +67,7 @@ tabla_1_1 <- datos %>%
 
 # Presentación de la tabla
 
-knitr::kable(
-  tabla_1_1,
-  digits = 2,
-  align = c("l", "r", "r", "r", "r", "r"),
-  col.names = c("Años en la universidad", "n", "Media", "Mediana", "IQR", "Moda")
-)
+tabla_1_1
 ```
 
 ### Distribución de las horas semanales según el año universitario
