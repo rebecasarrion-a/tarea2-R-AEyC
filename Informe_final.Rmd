@@ -1,8 +1,8 @@
 ---
 title: "Informe académico"
-author: "Fernández Molina, Iset
-         Liu, Wuyan Elena
-         Sarrión Alonso, Rebeca
+author: "Fernández Molina, Iset.
+         Liu, Wuyan Elena.
+         Sarrión Alonso, Rebeca.
          Yang, Shu Chen"
 output: html_document
 ---
