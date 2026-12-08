@@ -10,20 +10,20 @@ knitr::opts_chunk$set(echo = TRUE)
 
 **Pregunta de investigación 4:**
 
-¿Cómo se relacionan las características y preferencias musicales del alumnado con el gasto destinado al consumo musical y la satisfacción asociada a la asistencia a eventos musicales?
+¿Cómo se relacionan las características y preferencias musicales del alumnado con el gasto destinado al consumo musical y la satisfacción en eventos musicales?
 
 **Preguntas analíticas:**
 
-- 4.1. ¿Existe relación entre la edad del estudiante y su nivel de gasto anual destinado al consumo musical?
+- 4.1. ¿Se relaciona la edad del estudiante y su nivel de gasto anual destinado al consumo musical? 
 
 - 4.2. ¿Existen diferencias en el nivel y la distribución del gasto musical según el género del alumnado?
 
-- 4.3. ¿Influye el género musical principal del encuestado en el nivel de satisfacción al asistir a conciertos?
+- 4.3. ¿Influye el género musical principal del encuestado en su satisfacción en conciertos?
 
 
 ## PREGUNTA ANALÍTICA 4.1
 
-¿Existe relación entre la edad del estudiante y su nivel de gasto anual destinado al consumo musical?
+¿Se relaciona la edad del estudiante y su nivel de gasto anual destinado al consumo musical? 
 
 ### Variables necesarias
 
@@ -211,13 +211,14 @@ ggplot(datos_4_1, aes(x = suscripcion, y = gasto_anual)) +
   theme_light()
 ```
 
+
 ## PREGUNTA ANALÍTICA 4.2
 
 ¿Existen diferencias en el nivel y la distribución del gasto musical según el género del alumnado?
 
 ### Variables necesarias
 
-- Género del encuestado.
+- Género del estudiante.
 - Gasto anual destinado al consumo musical.
 
 ### Tabla de las variables
@@ -286,13 +287,14 @@ ggplot(datos_genero_gasto, aes(x = genero, y = gasto_anual)) +
   theme_light()
 ```
 
+
 ## PREGUNTA ANALÍTICA 4.3
 
-¿Influye el género musical principal del encuestado en el nivel de satisfacción al asistir a conciertos?
+¿Influye el género musical principal del encuestado en su satisfacción en conciertos?
 
 ### Variables necesarias
 
-- Género musical más escuchado.
+- Género musical principal.
 - Asistencia a eventos musicales.
 - Nivel de satisfacción con los conciertos.
 

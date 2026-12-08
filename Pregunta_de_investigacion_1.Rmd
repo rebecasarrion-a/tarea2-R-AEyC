@@ -10,18 +10,17 @@ knitr::opts_chunk$set(echo = TRUE)
 
 **Pregunta de investigacion 1:**
 
-¿Cómo varían los hábitos de escucha musical del alumnado a lo largo de la etapa universitaria (edad y curso), y en qué medida se ajustan a las tendencias de consumo musical identificadas en España?
+¿Cómo varían los hábitos de escucha musical del alumnado a lo largo de la etapa universitaria (edad y curso), y en qué medida se ajustan a las tendencias identificadas en España?
 
 **Preguntas analíticas:**
   
 - 1.1 : ¿Varían las horas semanales según el año universitario del estudiante?
    
-- 1.2 : ¿Existe una relación entre edad y tiempo dedicado a escuchar música del estudiante? ¿Coincide el tiempo medio de escucha semanal de la muestra con el de estudios previos?
-
+- 1.2 : ¿Existe relación entre la edad y el tiempo que dedica el estudiante a escuchar música? ¿Coincide el tiempo medio de escucha semanal con el de estudios previos?
 
 ## PREGUNTA ANALÍTICA 1.1
 
-¿Varían las horas semanales de escucha según el año universitario del estudiante?
+¿Varían las horas semanales según el año universitario del estudiante?
 
 ### Variables necesarias
 
@@ -103,12 +102,12 @@ ggplot(datos_box, aes(x = anios, y = horas_semanales)) +
 
 ## PREGUNTA ANALÍTICA 1.2
 
-¿Existe una relación entre la edad y el tiempo dedicado a escuchar música del estudiante?
+¿Existe relación entre la edad y el tiempo que dedica el estudiante a escuchar música? ¿Coincide el tiempo medio de escucha semanal con el de estudios previos?
 
 ### Variables necesarias
 
 - Edad.
-- Horas semanales de escucha.
+- Horas semanales de escucha. 
 
 ### Tabla de variables
 
