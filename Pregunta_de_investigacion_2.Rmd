@@ -6,10 +6,7 @@ title: "Pregunta_de_investigacion_2"
 knitr::opts_chunk$set(echo = TRUE)
 
 library(knitr)
-
 ```
-
-# PREGUNTAS
 
 **Pregunta de investigación 2:**
 

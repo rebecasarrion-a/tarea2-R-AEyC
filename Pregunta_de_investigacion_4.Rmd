@@ -6,8 +6,6 @@ title: "Pregunta_de_investigacion_4"
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-# PREGUNTAS
-
 **Pregunta de investigación 4:**
 
 ¿Cómo se relacionan las características y preferencias musicales del alumnado con el gasto destinado al consumo musical y la satisfacción en eventos musicales?
