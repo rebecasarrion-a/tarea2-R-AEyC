@@ -1,14 +1,12 @@
 ---
 title: "Informe definitivo"
 author: "Grupo de investigación"
-date: "2026-12-01"
 output: html_document
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
-
 
 ```{r cargar-datos, include=FALSE}
 # Cargamos las librerías comunes.
@@ -40,14 +38,6 @@ musica$predisposicion <- factor(musica$predisposicion,
                                 levels = niveles,
                                 ordered = TRUE)
 ```
-
-# LIMPIEZA DE LA BASE DE DATOS
-
-```{r limpieza-datos}
-# Pendiente de realizar
-
-```
-
 
 # PREGUNTA DE INVESTIGACIÓN 1
 

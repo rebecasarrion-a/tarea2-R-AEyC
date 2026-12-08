@@ -6,28 +6,27 @@ title: "Pregunta_de_investigacion_1"
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-#PREGUNTAS
+**Pregunta de investigacion 1:**
 
--Pregunta de investigacion 1:¿Cómo varían los hábitos de escucha musical del alumnado a lo largo de la etapa universitaria (edad y curso), y en qué medida se ajustan a las tendencias de consumo musical identificadas en España?
+¿Cómo varían los hábitos de escucha musical del alumnado a lo largo de la etapa universitaria (edad y curso), y en qué medida se ajustan a las tendencias identificadas en España?
 
-  -Preguntas analíticas:
+**Preguntas analíticas:**
   
-   1.1 : ¿Varían las horas semanales según el año universitario del estudiante?
+- 1.1 : ¿Varían las horas semanales según el año universitario del estudiante?
    
-   1.2 : ¿Existe una relación entre edad y tiempo dedicado a escuchar música del estudiante? ¿Coincide el tiempo medio de escucha semanal de la muestra con el de estudios previos?
+- 1.2 : ¿Existe relación entre la edad y el tiempo que dedica el estudiante a escuchar música? ¿Coincide el tiempo medio de escucha semanal con el de estudios previos?
 
+## PREGUNTA ANALÍTICA 1.1
 
+¿Varían las horas semanales según el año universitario del estudiante?
 
-#PREGUNTA ANALÍTICA 1.1
-¿Varían las horas diarias y los días semanales de escucha según el año universitario del estudiante?
+### Variables necesarias
 
-#Variables necesitadas
--AÑOS EN LA UNIVERSIDAD
--HORAS DIARIAS DE ESCUCHA
--DÍAS A LA SEMANA DE ESCUCHA 
+- Años en la universidad.
+- Horas diarias de escucha.
+- Días a la semana de escucha.
 
-#Tabla de las variables
-La tabla de variables que recoge las tres variables
+### Tabla de las variables
 
 ```{r tabla-1-1}
 
@@ -37,33 +36,22 @@ datos <- musica %>%
     anios = factor(anios, levels = c("1", "2", "3", "Más de 3")),
     horas_semanales = horas_diarias * dias_semanales
   )
-
-  
-
-
-
-knitr::kable(
-  head(select(datos, anios, horas_diarias, dias_semanales, horas_semanales), 10),
-  digits = 1,
-  align = c("c", "r", "r", "r")
-  )
- 
 ```
 
-#EVOLUCIÓN POR AÑOS
-El cálculo por cada año (1,2,3, más de 3).
-Para poder responder a la pregunta analítica, se calcula la media, mediana y moda de cada año.
+### Evolución por años
+Para poder responder a la pregunta, calculamos la media, la mediana, la moda y el rango intercuartílico de las horas semanales de escucha musical para cada año universitario.
 
 ```{r tabla-por-anio}
-library(dplyr)
+
+library(modeest)
+
+# Función para calcular la moda
 
 calcular_moda <- function(x) {
-  x <- na.omit(x)
-  valores_unicos <- unique(x)
-  
-valores_unicos[which.max(tabulate(match(x,valores_unicos)))]
+  paste(mfv(x), collapse = ", ")
 }
 
+# Medidas descriptivas por año universitario
 
 tabla_1_1 <- datos %>%
   filter(!is.na(anios)) %>%
@@ -76,86 +64,68 @@ tabla_1_1 <- datos %>%
     Moda = calcular_moda(horas_semanales)
   )
 
+# Presentación de la tabla
 
 knitr::kable(
   tabla_1_1,
   digits = 2,
   align = c("l", "r", "r", "r", "r", "r"),
   col.names = c("Años en la universidad", "n", "Media", "Mediana", "IQR", "Moda")
-  
 )
-
-
-
-
-
 ```
 
-#Diagrama de cajas
+### Distribución de las horas semanales según el año universitario
+La representamos mediante diagramas de cajas, incluyendo las observaciones individuales.
 
 ```{r Diagrama-cajas}
-library(ggplot2)
+
+# Selección de las observaciones validas
 
 datos_box <- datos %>%
   filter(!is.na(anios), !is.na(horas_semanales))
  
+# Diagrama de cajas
+
 ggplot(datos_box, aes(x = anios, y = horas_semanales)) +
-  geom_boxplot(fill = "grey90", outlier.shape = NA) +
-  geom_jitter(width = 0.15, alpha = 0.6, shape = 18, size = 3, color = "black") +
+  geom_boxplot(fill = "grey90", outlier.colour = "red") +
   labs(
     title = "Horas semanales de escucha según el año universitario",
     x = "Años en la universidad",
-    y = "Horas semanales de escuha"
+    y = "Horas semanales de escucha"
   )  +
   theme_minimal()
-  
-
 ```
 
 
+## PREGUNTA ANALÍTICA 1.2
 
+¿Existe relación entre la edad y el tiempo que dedica el estudiante a escuchar música? ¿Coincide el tiempo medio de escucha semanal con el de estudios previos?
 
+### Variables necesarias
 
+- Edad.
+- Horas semanales de escucha. 
 
-#PREGUNTA ANALITICA 1.2
-¿Existe una relación entre edad y tiempo dedicado a escuchar música del estudiante?
-
-#Variables necesitadas
--EDAD
--HORAS SEMANALES
-
-#Tabla de variables
+### Tabla de variables
 
 ```{r tabla-1-2}
 
-
 datos_edad <- datos %>%
   filter(!is.na(edad), !is.na(horas_semanales)) %>%
-  select(edad,horas_semanales) %>%
-  arrange (edad, horas_semanales)
-
-
-                      
-
-
-knitr::kable(
-  head(datos_edad, 10),
-  digits = 2,
-  align = c("l", "r")
-  )
-
-
+  select(edad,horas_semanales)
 ```
 
-
-
-#HORA DE ESCUHA POR CADA GRUPO DE EDAD
-Se agrupa la edad en 18 años, 19 años, 20 años, 21 años y mayor de 21
-Para poder responder a la pregunta, se calcula la media, medina (moda) de cada grupo de edad
+### Horas de escucha por grupo de edad
+Se agrupa la edad en 17 años, 18 años, 19 años, 20 años, 21 años y mayor de 21.
+Para responder a la pregunta, se calcula la frecuencia absoluta, el porcentaje, la media y la mediana de horas de cada grupo de edad.
 
 ```{r tabla-por-edad}
 
+# Definición de los grupos de edad
+
 grupo_edad <- c("17", "18", "19", "20", "21", "Mayor de 21")
+
+# Medidas descriptivas por grupo de edad
 
 tabla_edad <- datos_edad %>%
   mutate(
@@ -165,54 +135,53 @@ tabla_edad <- datos_edad %>%
     )
   ) %>%
   filter (!is.na(tramo_edad)) %>%
-  group_by(tramo_edad, .drop = FALSE) %>%
+  group_by(tramo_edad) %>%
   summarise(
     n = n(),
     Media_semanal = mean(horas_semanales, na.rm = TRUE),
-    Mediana_semanal = median(horas_semanales, na.rm = TRUE),
-    .groups = "drop"
+    Mediana_semanal = median(horas_semanales, na.rm = TRUE)
   ) %>%
   mutate(
-    Porcentaje = round(100 * n)/ sum(n),
+    Porcentaje = round(100 * n / sum(n), 2)
   )
   
-  
-knitr::kable(
-  head(tabla_edad),
-  digits = 2,
-  align = c("l", "r", "r", "r", "r")
-)
+# Presentación de la tabla  
 
+knitr::kable(
+  tabla_edad,
+  digits = 2,
+  align = c("l", "r", "r", "r", "r"),
+  col.names = c("Grupo de edad", "n", "Media", "Mediana", "Porcentaje")
+)
 ```
 
-
-#Grafico de dispersion
-Para poder visualizar una comparación de las dos variables numéricas, la gráfica de dispersion 
+### Relación entre la edad y las horas semanales de escucha
+Representamos mediante un gráfico de dispersión la relación entre la edad del alumnado y las horas semanales de escucha musical.
+Calculamos también el coeficiente de correlación de Spearman.
 
 ```{r Grafico-dispersion}
 
-ggplot(datos_edad, aes(x = edad, horas_semanales)) +
+# Gráfico de dispersión
+
+ggplot(datos_edad, aes(x = edad, y = horas_semanales)) +
   geom_jitter(width = 0.2, height = 0, alpha = 0.7) +
   geom_smooth(method = "loess", se = FALSE, color = "black") +
   labs(
     x = "Edad",
     y = "Horas semanales",
     title = "Relación entre edad y horas de escucha semanal"
-  ) 
+  ) +
+  theme_minimal()
+
+# Coeficiente de correlación de Spearman
 
 rho <- cor(datos_edad$edad, datos_edad$horas_semanales, use = "complete.obs", method = "spearman")
+
+# Presentación del coeficiente
 
 knitr::kable(
   data.frame(Coeficiente_Spearman = rho),
   digits = 3,
   align = "c"
 )
-  
-
 ```
-
-
-
-
-
-

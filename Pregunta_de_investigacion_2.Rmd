@@ -4,6 +4,9 @@ title: "Pregunta_de_investigacion_2"
 
 ```{r setup-2, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
+
+library(knitr)
+
 ```
 
 # PREGUNTAS
@@ -16,7 +19,8 @@ knitr::opts_chunk$set(echo = TRUE)
 
 - 2.1. ¿Existen diferencias en el género musical más escuchado entre el alumnado de ambos grados? ¿Coinciden los géneros predominantes con los señalados en los estudios?
 
-- 2.2. ¿Existe relación entre la nacionalidad y el idioma de la música que escucha el encuestado?
+- 2.2. ¿Existe relación entre la nacionalidad y el idioma en que se escucha música?
+
 
 ## PREGUNTA ANALÍTICA 2.1
 
@@ -32,12 +36,81 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ```{r tabla-2-1}
 
+datos_2_1 <- musica %>%
+  select(grado, genero_musical) %>%
+  filter(!is.na(grado), !is.na(genero_musical))
+
+# Tabla de frecuencias absolutas (todos los géneros)
+
+tabla_2_1 <- table(datos_2_1$grado, datos_2_1$genero_musical)
+
+kable(tabla_2_1, caption = "Género musical más escuchado según grado (frecuencias)")
+
+# Tabla de porcentajes condicionados (cada fila suma 100)
+
+kable(round(prop.table(tabla_2_1, margin = 1) * 100, 1),
+      caption = "Género musical más escuchado según grado (% por grado)")
+```
+
+### Contraste estadístico y V de Cramér
+Agrupamos los géneros musicales minoritarios en la categoría «Otros» para evitar frecuencias esperadas demasiado bajas. Aplicamos el contraste chi-cuadrado de independencia y calculamos la V de Cramér para medir la intensidad de la asociación entre el grado universitario y el género musical.
+
+```{r test-2-1}
+
+# Agrupación de los géneros musicales
+
+datos_2_1 <- datos_2_1 %>%
+  mutate(genero_agrupado = case_when(
+    genero_musical %in% c("Pop", "Urbano/Reggaeton") ~ genero_musical,
+    TRUE ~ "Otros"
+  ))
+
+tabla_agrupada <- table(datos_2_1$grado, datos_2_1$genero_agrupado)
+
+kable(tabla_agrupada, caption = "Género agrupado según grado")
+
+# Contraste chi-cuadrado
+
+chi_test_2_1 <- chisq.test(tabla_agrupada)
+
+chi_test_2_1
+chi_test_2_1$expected
+
+# V de Cramér
+
+n_2_1 <- sum(tabla_agrupada)
+
+min_2_1 <- min(nrow(tabla_agrupada)-1, ncol(tabla_agrupada)-1)
+
+v_cramer_2_1 <- sqrt(chi_test_2_1$statistic / (n_2_1 * min_2_1))
+
+v_cramer_2_1
+```
+
+### Distribución del género musical según el grado
+Representamos mediante un gráfico de barras apiladas la distribución porcentual de los géneros musicales más escuchados dentro de cada grado universitario.
+
+```{r grafico-2-1}
+
+tabla_grafico_2_1 <- data.frame(tabla_2_1)
+
+tabla_grafico_2_1 <- tabla_grafico_2_1 %>%
+  mutate(Var1 = recode(Var1, "Ciencia de Datos e Inteligencia Artificial" = "CDIA"))
+
+ggplot(tabla_grafico_2_1, aes(x = Var1, y = Freq, fill = Var2)) +
+  geom_bar(stat = "identity", position = "fill") +
+  scale_y_continuous(labels = scales::percent) +
+  xlab("Grado universitario") +
+  ylab("Porcentaje") +
+  labs(fill = "Género musical") +
+  coord_flip() +
+  theme_light()
 ```
 
 
 ## PREGUNTA ANALÍTICA 2.2
 
-¿Existe relación entre la nacionalidad y el idioma de la música que escucha el encuestado?
+¿Existe relación entre la nacionalidad y el idioma en que se escucha música?
 
 ### Variables necesarias
 
@@ -48,4 +121,80 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ```{r tabla-2-2}
 
+datos_2_2 <- musica %>%
+  select(nacionalidad, idioma) %>%
+  filter(!is.na(nacionalidad), !is.na(idioma))
+
+# Tabla de frecuencias absolutas
+
+tabla_2_2 <- table(datos_2_2$nacionalidad, datos_2_2$idioma)
+
+kable(tabla_2_2, caption = "Idioma de escucha según nacionalidad (frecuencias)")
+
+# Tabla de porcentajes condicionados
+
+kable(round(prop.table(tabla_2_2, 1) * 100, 1),
+      caption = "Idioma de escucha según nacionalidad (% por nacionalidad)")
+```
+
+### Contraste estadístico y V de Cramér
+Agrupamos la nacionalidad y el idioma de escucha debido a la escasa representación de algunas categorías. Como las frecuencias esperadas siguen siendo reducidas, aplicamos el test exacto de Fisher y calculamos la V de Cramér para medir la intensidad de la asociación.
+
+```{r test-2-2}
+
+# Agrupación de las categorías
+
+datos_2_2 <- datos_2_2 %>%
+  mutate(
+    nacionalidad_grupo = if_else(nacionalidad == "Española", "Española", "Extranjera"),
+    idioma_grupo = case_when(
+      idioma %in% c("Español", "Inglés") ~ idioma,
+      TRUE ~ "Otros"
+    )
+  )
+
+# Tabla de contingencia
+
+tabla_grupos <- table(datos_2_2$nacionalidad_grupo, datos_2_2$idioma_grupo)
+
+kable(tabla_grupos, caption = "Idioma según nacionalidad (agrupado)")
+
+kable(round(prop.table(tabla_grupos, 1) * 100, 1), caption = "% por grupo de nacionalidad")
+
+# Test exacto de Fisher
+
+fisher.test(tabla_grupos)
+
+# V de Cramér
+
+chi_test_2_2 <- chisq.test(tabla_grupos)
+
+chi_test_2_2$expected
+
+n_2_2 <- sum(tabla_grupos)
+
+min_2_2 <- min(nrow(tabla_grupos)-1,
+               ncol(tabla_grupos)-1)
+
+v_cramer_2_2 <- sqrt(chi_test_2_2$statistic /
+                       (n_2_2 * min_2_2))
+
+v_cramer_2_2
+```
+
+### Idioma de escucha según la nacionalidad
+Representamos mediante un gráfico de barras apiladas la distribución porcentual del idioma principal de escucha dentro de cada grupo de nacionalidad.
+
+```{r grafico-2-2}
+
+tabla_grafico_2_2 <- data.frame(tabla_grupos)
+
+ggplot(tabla_grafico_2_2, aes(x = Var1, y = Freq, fill = Var2)) +
+  geom_bar(stat = "identity", position = "fill") +
+  scale_y_continuous(labels = scales::percent) +
+  xlab("Nacionalidad") +
+  ylab("Porcentaje") +
+  labs(fill = "Idioma") +
+  coord_flip() +
+  theme_light()
 ```

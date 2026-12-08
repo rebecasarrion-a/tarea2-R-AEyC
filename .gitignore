@@ -56,3 +56,7 @@ src/*.dll
 
 # Documentos HTML generados por R Markdown
 Informe_final.html
+Pregunta_de_investigacion_*.html
+
+# Carpetas generadas por R Markdown
+*_files/

@@ -1,0 +1,25 @@
+Variables:
+(nombre) - (tipo) - (descripcion, unidades y valores posibles)
+anios - categórica - agrupacion de anios_universidad en niveles "1","2","3","Mas de 3"
+anios_universidad -  numerica discreta - años del encuestado en la universidad, los valores incoherentes
+#asistencia - categorica nominal - si se ha asistido a eventos relacionado a la musica; ej: si
+dias_semanales - numerica discreta - dias a la semana que escucha musica el encustado; se elije el maximo si se han elegido dos o mas opciones; ej: 1, 2, 3 ...
+edad - numerica discreta - edad del encuestado, ordenados de menor a mayor; 17-23
+gasto_anual  - numerica continua - aproximacion del gasto anual en musica; ej: 0, 100
+genero - categorica nominal - genero con el que se identifica el encuestado; el valor "Asexual" se depura como NA; ej: hombre
+genero_musical - categorica nominal - genero musical que mas escucha el encuestado; ej: Rap
+grado - categorica nominal - grado universitario en el que esta matriculado; ej:Biotecnologia
+horas_diarias - numerica continua -  horas diarias dedicadas a la escucha de musica; si se han elegido dos o mas opciones, se hace la media de estas; ej: 1.5
+#horas_semanales - numerica continua - 
+idioma - categorica nominal - idioma predominante en la que se escucha musica; ej: Ingles
+marca_temporal - fecha/hora - marca temporal en que se realizo la encuesta, no es usada para el calculo estadistico
+merchandising - categorica nominal - si el encuestado compra productos de merchandising; ej: no
+nacionalidad - categorica nominal - la nacionalidad del encuestado; depuración de respuestas incoherentes, ej: Español
+num_aplicaciones - numerica discreta - numero de applicaciones de reproduccion musical; ej: 2
+num_idiomas - numerica discreta; numero de idiomas en las que escucha musica; ej: 2
+plataforma - categorica nominal - plataforma predominate de reproduccion musical; ej: Spotify
+#popularidad - categorica ordinal - popularidad que se le atribuye al genero musical que mas escucha; ej: 2
+#predisposicion - categorica ordinal - prediposicion del encuestado a escuchar nuevos estilos de musica; ej: 1 
+#satisfaccion - categorica ordinal - satisfaccion en los eventos musicales; ej: 1
+suscripcion - categorica nominal - si esta suscrito a alguna plataforma de reproduccion de musica; ej: no
+tramos_edad - categorica - agrupacion de edad en niveles "17","18","19","20","21","Mas de 21"

@@ -66,6 +66,7 @@ knitr::kable(
 )
 ```
 
+
 ### Relación entre popularidad percibida y predisposición a explorar
 Para comprobar si existe relación entre ambas variables ordinales, se elabora la tabla de contingencia, la distribución condicionada en porcentaje y las medidas de asociación.
 
@@ -117,6 +118,8 @@ knitr::kable(
 ```
 
 
+
+=======
 
 ## PREGUNTA ANALÍTICA 3.2
 
@@ -214,3 +217,5 @@ ggplot(datos_plat, aes(x = plataforma)) +
   ) +
   theme_minimal()
 ```
+=======
+
