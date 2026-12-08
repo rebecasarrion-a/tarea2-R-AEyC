@@ -8,15 +8,14 @@ knitr::opts_chunk$set(echo = TRUE)
 
 # PREGUNTAS
 
-**Pregunta de investigación 3:**
 
 ¿Qué factores se relacionan con la exploración de estilos musicales y el uso de plataformas digitales de reproducción musical entre los universitarios?
 
-**Preguntas analíticas:**
 
 - 3.1. ¿Existe relación entre la popularidad percibida del género musical principal y la predisposición a explorar estilos?
 
 - 3.2. ¿Existe relación entre los artistas seguidos activamente y las aplicaciones musicales utilizadas? ¿La plataforma musical preferida coincide con las tendencias de uso en España?
+
 
 ## PREGUNTA ANALÍTICA 3.1
 
@@ -28,10 +27,99 @@ knitr::opts_chunk$set(echo = TRUE)
 - Predisposición a escuchar nuevos estilos musicales.
 
 ### Tabla de las variables
+La tabla recoge las dos variables seleccionadas a partir de la base de datos limpia y su resumen descriptivo.
 
 ```{r tabla-3-1}
+library(dplyr)
 
+datos_3_1 <- musica %>%
+  filter(!is.na(popularidad), !is.na(predisposicion)) %>%
+  select(popularidad, predisposicion)
+
+knitr::kable(
+  head(datos_3_1, 10),
+  align = c("c", "c"),
+  col.names = c("Popularidad percibida", "Predisposición a explorar")
+)
+
+calcular_moda <- function(x) {
+  x <- na.omit(x)
+  valores_unicos <- unique(x)
+  valores_unicos[which.max(tabulate(match(x, valores_unicos)))]
+}
+
+pop_num <- as.numeric(as.character(datos_3_1$popularidad))
+pred_num <- as.numeric(as.character(datos_3_1$predisposicion))
+
+resumen_3_1 <- data.frame(
+  Variable = c("Popularidad percibida", "Predisposición a explorar"),
+  n = c(length(pop_num), length(pred_num)),
+  Mediana = c(median(pop_num), median(pred_num)),
+  IQR = c(IQR(pop_num), IQR(pred_num)),
+  Moda = c(calcular_moda(pop_num), calcular_moda(pred_num))
+)
+
+knitr::kable(
+  resumen_3_1,
+  digits = 2,
+  align = c("l", "r", "r", "r", "r")
+)
 ```
+
+
+### Relación entre popularidad percibida y predisposición a explorar
+Para comprobar si existe relación entre ambas variables ordinales, se elabora la tabla de contingencia, la distribución condicionada en porcentaje y las medidas de asociación.
+
+```{r analisis-3-1}
+library(ggplot2)
+
+# Tabla de contingencia de frecuencias absolutas
+tabla_3_1 <- table(
+  Popularidad = datos_3_1$popularidad,
+  Predisposicion = datos_3_1$predisposicion
+)
+
+knitr::kable(addmargins(tabla_3_1))
+
+# Tabla condicionada por filas en porcentaje
+tabla_cond_3_1 <- round(prop.table(tabla_3_1, margin = 1) * 100, 2)
+knitr::kable(tabla_cond_3_1)
+
+# Gráfico de barras apilado en porcentaje
+ggplot(datos_3_1, aes(x = popularidad, fill = predisposicion)) +
+  geom_bar(position = "fill") +
+  scale_y_continuous("Porcentaje", labels = scales::percent) +
+  labs(
+    title = "Predisposición a explorar nuevos estilos según popularidad percibida",
+    x = "Popularidad percibida del género principal (1 a 5)",
+    y = "Porcentaje",
+    fill = "Predisposición"
+  ) +
+  theme_minimal()
+
+# Medidas de asociación (Lambda de Guttman y V de Cramer)
+n_3_1 <- sum(tabla_3_1)
+lambda_guttman <- (sum(apply(tabla_3_1, 1, max)) - max(colSums(tabla_3_1))) /
+  (n_3_1 - max(colSums(tabla_3_1)))
+
+chi2_3_1 <- suppressWarnings(chisq.test(tabla_3_1, correct = FALSE)$statistic)
+v_cramer <- as.numeric(sqrt(chi2_3_1 / (n_3_1 * min(nrow(tabla_3_1) - 1, ncol(tabla_3_1) - 1))))
+
+asociacion_3_1 <- data.frame(
+  Lambda_Guttman = lambda_guttman,
+  V_Cramer = v_cramer
+)
+
+knitr::kable(
+  asociacion_3_1,
+  digits = 3,
+  align = c("c", "c")
+)
+```
+
+
+
+=======
 
 ## PREGUNTA ANALÍTICA 3.2
 
@@ -45,7 +133,89 @@ knitr::opts_chunk$set(echo = TRUE)
 - Datos nacionales de uso de plataformas.
 
 ### Tabla de las variables
+Se muestran las primeras observaciones y las medidas resumen de las dos variables cuantitativas.
 
 ```{r tabla-3-2}
+knitr::kable(
+  head(select(musica, num_artistas, num_aplicaciones, plataforma), 10),
+  align = c("c", "c", "l"),
+  col.names = c("Artistas seguidos", "Aplicaciones musicales", "Plataforma principal")
+)
 
+resumen_3_2 <- data.frame(
+  Variable = c("Artistas seguidos", "Aplicaciones musicales"),
+  n = c(sum(!is.na(musica$num_artistas)), sum(!is.na(musica$num_aplicaciones))),
+  Media = c(mean(musica$num_artistas, na.rm = TRUE), mean(musica$num_aplicaciones, na.rm = TRUE)),
+  Mediana = c(median(musica$num_artistas, na.rm = TRUE), median(musica$num_aplicaciones, na.rm = TRUE)),
+  IQR = c(IQR(musica$num_artistas, na.rm = TRUE), IQR(musica$num_aplicaciones, na.rm = TRUE)),
+  Moda = c(calcular_moda(musica$num_artistas), calcular_moda(musica$num_aplicaciones))
+)
+
+knitr::kable(
+  resumen_3_2,
+  digits = 2,
+  align = c("l", "r", "r", "r", "r", "r")
+)
 ```
+
+### Relación entre artistas seguidos y aplicaciones musicales
+Para estudiar si existe relación lineal entre ambas variables numéricas, se representa el gráfico de dispersión con la recta de regresión y se calcula la correlación de Pearson.
+
+```{r dispersion-3-2}
+datos_3_2 <- musica %>%
+  filter(!is.na(num_artistas), !is.na(num_aplicaciones))
+
+ggplot(datos_3_2, aes(x = num_artistas, y = num_aplicaciones)) +
+  geom_jitter(width = 0.2, height = 0.1, alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE, color = "black") +
+  labs(
+    title = "Relación entre artistas seguidos y aplicaciones musicales",
+    x = "Artistas seguidos activamente",
+    y = "Aplicaciones musicales instaladas"
+  ) +
+  theme_minimal()
+
+modelo_3_2 <- lm(num_aplicaciones ~ num_artistas, data = datos_3_2)
+
+resultados_reg <- data.frame(
+  Covarianza = cov(datos_3_2$num_artistas, datos_3_2$num_aplicaciones),
+  Correlacion_Pearson = cor(datos_3_2$num_artistas, datos_3_2$num_aplicaciones),
+  R_cuadrado = summary(modelo_3_2)$r.squared
+)
+
+knitr::kable(
+  resultados_reg,
+  digits = 3,
+  align = c("c", "c", "c")
+)
+```
+### Plataforma musical preferida y comparación con España
+Se calcula la distribución de frecuencias de la plataforma principal entre los estudiantes que cuentan con suscripción de pago.
+
+```{r plataformas-3-2}
+datos_plat <- musica %>%
+  filter(!is.na(plataforma))
+
+tabla_plat <- datos_plat %>%
+  group_by(plataforma) %>%
+  summarise(n = n()) %>%
+  mutate(Porcentaje = round(100 * n / sum(n), 2)) %>%
+  arrange(desc(n))
+
+knitr::kable(
+  tabla_plat,
+  align = c("l", "r", "r"),
+  col.names = c("Plataforma", "n", "Porcentaje (%)")
+)
+ggplot(datos_plat, aes(x = plataforma)) +
+  geom_bar(aes(y = after_stat(count) / sum(after_stat(count))), fill = "grey80", color = "black") +
+  scale_y_continuous("Porcentaje", labels = scales::percent) +
+  labs(
+    title = "Plataforma musical principal entre los estudiantes con suscripción",
+    x = "Plataforma musical",
+    y = "Porcentaje"
+  ) +
+  theme_minimal()
+```
+=======
+

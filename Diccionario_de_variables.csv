@@ -23,6 +23,3 @@ predisposicion - categorica ordinal - prediposicion del encuestado a escuchar nu
 satisfaccion - categorica ordinal - satisfaccion en los eventos musicales; ej: 1 (Muy poco)
 suscripcion - categorica nominal - si esta suscrito a alguna plataforma de reproduccion de musica; ej: no
 tramos_edad - categorica - agrupacion de edad en niveles "17","18","19","20","21","Mas de 21"
-
-
-
