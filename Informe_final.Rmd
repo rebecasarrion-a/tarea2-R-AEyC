@@ -1,7 +1,6 @@
 ---
 title: "Informe definitivo"
 author: "Grupo de investigación"
-date: "2026-12-01"
 output: html_document
 ---
 

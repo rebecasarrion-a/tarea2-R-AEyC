@@ -6,8 +6,6 @@ title: "Pregunta_de_investigacion_1"
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-# PREGUNTAS
-
 **Pregunta de investigacion 1:**
 
 ¿Cómo varían los hábitos de escucha musical del alumnado a lo largo de la etapa universitaria (edad y curso), y en qué medida se ajustan a las tendencias identificadas en España?
@@ -41,7 +39,6 @@ datos <- musica %>%
 ```
 
 ### Evolución por años
-El cálculo por cada año (1,2,3, más de 3).
 Para poder responder a la pregunta, calculamos la media, la mediana, la moda y el rango intercuartílico de las horas semanales de escucha musical para cada año universitario.
 
 ```{r tabla-por-anio}
@@ -78,7 +75,7 @@ knitr::kable(
 ```
 
 ### Distribución de las horas semanales según el año universitario
-Representamos mediante diagramas de cajas la distribución de las horas semanales de escucha musical para cada año universitario, incluyendo las observaciones individuales.
+La representamos mediante diagramas de cajas, incluyendo las observaciones individuales.
 
 ```{r Diagrama-cajas}
 
